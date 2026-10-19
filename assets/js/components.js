@@ -206,15 +206,176 @@
         ${s.items.map((it) => `<div class="mk__card mk__planitem"><span class="mk__label">${esc(it.label)}</span><p>${esc(it.text)}</p></div>`).join("")}
         <div class="mk__cta mk__cta--end">${esc(s.cta)}</div>`;
     },
+
+    /* ---- DailyRunner: "Cobalt", white on electric blue, condensed caps ---- */
+    masthead(p, s) {
+      return `<div class="mk__mtop"><span class="mk__kick">${s.date.map(esc).join("<br>")}</span>
+          <span class="mk__streak"><b class="mk__c">${esc(s.streak)}</b><small>${esc(s.streakLabel)}</small></span></div>
+        <div class="mk__mast mk__c">${s.mast.map(esc).join("<br>")}</div>
+        <div class="mk__meta">${s.meta.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
+        <div class="mk__ready"><i></i>${esc(s.ready)}</div>
+        <div class="mk__spec">${s.rows.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+        <div class="mk__go mk__c">${esc(s.cta)}</div>
+        <div class="mk__why">${esc(s.why)}</div>`;
+    },
+    run(p, s) {
+      return `<span class="mk__kick">${esc(s.eyebrow)}</span>
+        <div class="mk__phase mk__c">${esc(s.phase)}</div>
+        <div class="mk__timer mk__c">${esc(s.timer)}</div>
+        ${segments(s.blocks, s.current)}
+        <div class="mk__stats">${s.stats.map(([v, l]) => `<div><b class="mk__c">${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}</div>
+        <div class="mk__ctl"><span class="mk__pause">❚❚</span><span class="mk__go mk__c">${esc(s.cta)}</span></div>`;
+    },
+    rpe(p, s) {
+      const grid = Array.from({ length: 10 }, (_, k) => `<span class="mk__c${k + 1 === s.selected ? " is-on" : ""}">${k + 1}</span>`).join("");
+      const groups = s.groups
+        .map((g) => `<span class="mk__kick mk__kick--label">${esc(g.label)}</span>
+          <div class="mk__seg">${g.options.map((o, k) => `<span class="mk__c${k === g.on ? " is-on" : ""}">${esc(o)}</span>`).join("")}</div>`)
+        .join("");
+      return `<span class="mk__kick">${esc(s.eyebrow)}</span>
+        <div class="mk__q mk__c">${s.question.map(esc).join("<br>")}</div>
+        <div class="mk__rpegrid">${grid}</div>
+        <div class="mk__scale">${s.scale.map((l) => `<span>${esc(l)}</span>`).join("")}</div>
+        ${groups}
+        <div class="mk__go mk__c">${esc(s.cta)}</div>`;
+    },
+    wtoday(p, s) {
+      return `<div class="mk__wtop">${s.top.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <span class="mk__kick">${esc(s.kicker)}</span>
+        <div class="mk__wbig mk__c">${esc(s.big)}<small> ${esc(s.unit)}</small></div>
+        <div class="mk__wsub">${esc(s.sub)}</div>
+        <div class="mk__go mk__c">${esc(s.cta)}</div>`;
+    },
+    wrun(p, s) {
+      return `<div class="mk__wtop">${s.top.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="mk__wphase mk__c">${esc(s.phase)}</div>
+        <div class="mk__wbig mk__c">${esc(s.timer)}</div>
+        ${segments(s.blocks, s.current)}
+        <div class="mk__stats">${s.stats.map(([v, l]) => `<div><b class="mk__c">${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}</div>`;
+    },
+    walert(p, s) {
+      return `<div class="mk__wtop">${s.top.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="mk__alert"><div class="mk__wbig mk__c">${s.words.map(esc).join("<br>")}</div><div class="mk__wsub">${esc(s.sub)}</div></div>`;
+    },
+
+    /* ---- Circadia: the "morning" sky palette, a 24-hour ring, cards on the sky ---- */
+    ring(p, s) {
+      const R = 6.75; // em, from the ring's centre to the middle of its band
+      const pos = (min, r) => {
+        const a = ((180 + min / 4) * Math.PI) / 180; // midnight at the bottom, noon at the top
+        return `left:calc(50% + ${(Math.sin(a) * r).toFixed(2)}em);top:calc(50% - ${(Math.cos(a) * r).toFixed(2)}em)`;
+      };
+      const pins = s.pins
+        .map((pin) => `<span class="mk__pin mk__pin--${esc(pin.kind)}" style="${pos(pin.at, R)}">${glyph[pin.kind] || ""}</span>
+          <span class="mk__pinlabel" style="${pos(pin.at, R - 1.75)}">${esc(pin.label)}</span>`)
+        .join("");
+      return `<div class="mk__nav mk__nav--sky"><span>?</span><span>⚙</span></div>
+        <div class="mk__h1">${esc(s.title)}</div>
+        <div><div class="mk__greet">${esc(s.greeting)}</div><div class="mk__sub">${esc(s.date)}</div></div>
+        <div class="mk__ring" style="--sky:${skyGradient(s.wake, s.bed)}">
+          <span class="mk__band"></span>${pins}
+          <span class="mk__hand" style="${pos(s.now, R)};rotate:${180 + s.now / 4}deg"></span>
+          <div class="mk__score"><b>${esc(s.score)}</b><span>${esc(s.caption)}</span></div>
+        </div>
+        <p class="mk__note">${esc(s.note)}</p>
+        ${skyTabs(0)}`;
+    },
+    suggest(p, s) {
+      return `<span class="mk__label">${esc(s.section)}</span>
+        <div class="mk__card mk__rec">
+          <div class="mk__toprow"><span class="mk__glyph">${glyph.light}</span><span class="mk__now">${esc(s.urgency)}</span></div>
+          <b>${esc(s.heading)}</b>
+          <p>${esc(s.body)}</p>
+          <span class="mk__lightcheck">${esc(s.check)}</span>
+          <div class="mk__whybox"><span>${esc(s.why)}</span><i>⌄</i></div>
+          <div class="mk__recfoot"><span>${esc(s.criteria)}</span><span class="mk__btn">${esc(s.skip)}</span><span class="mk__btn is-on">${esc(s.done)}</span></div>
+        </div>
+        <div class="mk__card mk__skystrip">${s.sky.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+        ${skyTabs(0)}`;
+    },
+    forecast(p, s) {
+      const steps = s.steps
+        .map((st) => `<div class="mk__step"><span class="mk__glyph mk__glyph--${esc(st.kind)}">${glyph[st.kind] || ""}</span><span>${esc(st.text)}</span>
+          <b class="${st.points.startsWith("+") ? "is-up" : ""}">${esc(st.points)}</b></div>`)
+        .join("");
+      return `<span class="mk__label">${esc(s.section)}</span>
+        <div class="mk__card mk__fc">
+          <div class="mk__toprow"><div><span class="mk__muted">${esc(s.lead)}</span><b class="mk__big">${esc(s.projected)}</b></div><span class="mk__badge">${esc(s.change)}</span></div>
+          ${steps}
+          <p class="mk__muted">${esc(s.footnote)}</p>
+        </div>
+        ${skyTabs(0)}`;
+    },
+    trend(p, s) {
+      const W = 180, H = 70;
+      const lo = Math.min(...s.days) - 6, hi = Math.max(...s.days) + 4;
+      const x = (k, n) => ((k / (n - 1)) * (W - 8) + 4).toFixed(1);
+      const y = (v) => (H - ((v - lo) / (hi - lo)) * H).toFixed(1);
+      const avg = s.days.map((_, k) => {
+        const w = s.days.slice(Math.max(0, k - 6), k + 1);
+        return w.reduce((a, b) => a + b, 0) / w.length;
+      });
+      const dots = s.days.map((v, k) => `<circle cx="${x(k, s.days.length)}" cy="${y(v)}" r="2" />`).join("");
+      const line = avg.map((v, k) => `${x(k, avg.length)},${y(v)}`).join(" ");
+      const mids = s.mids.map((v, k) => `${x(k, s.mids.length)},${(H - v).toFixed(1)}`).join(" ");
+      return `<div class="mk__h1">${esc(s.title)}</div>
+        <div class="mk__seg mk__seg--sky">${s.ranges.map((r, k) => `<span${k === s.range ? ' class="is-on"' : ""}>${esc(r)}</span>`).join("")}</div>
+        <div class="mk__card mk__chartcard">
+          <div class="mk__toprow"><div><b>${esc(s.card)}</b><p class="mk__muted">${esc(s.cardSub)}</p></div><b class="mk__big mk__big--sm">${esc(s.value)}</b></div>
+          <svg viewBox="0 0 ${W} ${H}" class="mk__chart" aria-hidden="true"><g class="mk__dots">${dots}</g><polyline points="${line}" /></svg>
+          <span class="mk__up">${esc(s.change)}</span>
+        </div>
+        <div class="mk__card mk__chartcard">
+          <b>${esc(s.card2)}</b><p class="mk__muted">${esc(s.card2Sub)}</p>
+          <svg viewBox="0 0 ${W} ${H}" class="mk__chart" aria-hidden="true"><rect x="0" y="${H - 58}" width="${W}" height="16" class="mk__bandrect" /><polyline points="${mids}" class="mk__mid" /></svg>
+        </div>
+        ${skyTabs(1)}`;
+    },
   };
 
-  const mockScreen = (p, s) => {
-    const status = '<div class="ph__status" style="margin:-0.6em -1.3em 0"><span>9:41</span><i></i></div>';
+  /* DailyRunner's interval bar: run blocks (wide) and walks (narrow), done / now / to come */
+  const segments = (blocks, current) =>
+    `<div class="mk__segs">${Array.from({ length: blocks }, (_, k) => {
+      const run = k + 1 < current ? "is-done" : k + 1 === current ? "is-now" : "";
+      const walk = k + 1 < current ? "is-done" : "";
+      return `<i class="${run}" style="flex:6"></i><i class="${walk}" style="flex:1"></i>`;
+    }).join("")}</div>`;
+
+  /* Circadia: tiny line glyphs standing in for its SF Symbols */
+  const g = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const glyph = {
+    wake: g('<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6M19 4l2 2"/>'),
+    light: g('<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l1.5 1.5M19 10l-1.5 1.5"/>'),
+    caffeine: g('<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16"/>'),
+    dim: g('<path d="M8 4h8l3 8H5l3-8ZM12 12v6M8 20h8"/>'),
+    sleep: g('<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5h.01"/>'),
+  };
+
+  /* The ring's sky, rotated so it starts at wake (same stops as CircadianRing.skyGradient) */
+  function skyGradient(wake, bed) {
+    const awake = (bed - wake + 1440) % 1440;
+    const dim = Math.max(awake - 150, 120);
+    const stops = [
+      [0, "var(--sk-dawn)"], [90, "var(--sk-morning)"], [(90 + dim) / 2, "var(--sk-day)"], [dim - 45, "var(--sk-afternoon)"],
+      [dim, "var(--sk-dusk)"], [awake - 45, "var(--sk-twilight)"], [awake + 30, "var(--sk-night)"], [1350, "var(--sk-night)"],
+      [1380, "var(--sk-predawn)"], [1440, "var(--sk-dawn)"],
+    ];
+    return `conic-gradient(from ${180 + wake / 4}deg, ${stops.map(([m, c]) => `${c} ${m / 4}deg`).join(", ")})`;
+  }
+
+  const skyTabs = (on) =>
+    `<div class="mk__skytabs">${["Today", "Trends", "Insights", "Learn"].map((t, k) => `<span${k === on ? ' class="is-on"' : ""}>${t}</span>`).join("")}</div>`;
+
+  const mockScreen = (p, s, type = "phone") => {
+    const status = type === "phone" ? '<div class="ph__status" style="margin:-0.6em -1.3em 0"><span>9:41</span><i></i></div>' : "";
     const body = (mock[s.mock] || (() => ""))(p, s);
-    // mockTheme: { bg, ink } gives the app its own ground in both site themes
-    const t = p.mockTheme;
-    const theme = t ? ` ph--themed" style="--mt-bg:${esc(t.bg)};--mt-ink:${esc(t.ink)}` : "";
-    return `<div class="ph ph--phone ph--mock mk--${esc(s.mock)}${theme}" role="img" aria-label="${esc(p.name)}: ${esc(s.title || "")}">${status}${body}</div>`;
+    // mockTheme: { bg, ink } gives the app its own ground in both site themes;
+    // { look } adds an app-specific class (ph--cobalt, ph--sky) for type and palette
+    const t = p.mockTheme || {};
+    const look = t.look ? ` ph--${esc(t.look)}` : "";
+    const theme = t.bg ? ` ph--themed" style="--mt-bg:${esc(t.bg)};--mt-ink:${esc(t.ink)}` : "";
+    const kind = type === "watch" ? "ph--wmock" : "ph--phone";
+    return `<div class="ph ${kind} ph--mock mk--${esc(s.mock)}${look}${theme}" role="img" aria-label="${esc(p.name)}: ${esc(s.title || "")}">${status}${body}</div>`;
   };
 
   /* ====================================================== Device frame
@@ -223,7 +384,7 @@
   function device(type, project, src, i = 0, extraClass = "") {
     const screen =
       src && typeof src === "object"
-        ? mockScreen(project, src)
+        ? mockScreen(project, src, type)
         : src
           ? `<img src="${esc(src)}" alt="${esc(project.name)} screen ${i + 1}" loading="lazy" />`
           : (placeholder[type] || placeholder.phone)(project, i);

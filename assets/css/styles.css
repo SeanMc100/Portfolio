@@ -758,6 +758,158 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mk__planitem { display: grid; gap: 0.4em; }
 .mk__planitem p { margin: 0; font-size: 1.05em; font-weight: 500; line-height: 1.35; }
 
+/* DailyRunner: "Cobalt". White on electric blue (mockTheme), Archivo condensed caps for display
+   type, pill buttons, mint only for "now" and "ready". */
+.ph--cobalt { --mint: #7DF9C2; --rule: 0.14em solid var(--ph-text); gap: 0.75em; font-family: "Archivo", var(--font); }
+.ph--cobalt .mk__c { font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-variant-numeric: tabular-nums; line-height: 0.85; }
+.mk__kick { font-size: 0.78em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; opacity: 0.85; }
+.mk__kick--label { opacity: 1; font-weight: 800; margin-top: 0.6em; }
+.mk__go { display: grid; place-items: center; padding: 0.55em; border-radius: 2em; background: var(--ph-text); color: var(--ph-bg); font-size: 1.7em; letter-spacing: 0.02em; margin-top: auto; }
+/* today */
+.mk__mtop { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 0.5em; border-bottom: var(--rule); margin-top: 0.4em; }
+.mk__streak { display: grid; justify-items: end; }
+.mk__streak b { font-size: 2.9em; }
+.mk__streak small { font-size: 0.62em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mk__mast { font-size: 6.6em; letter-spacing: -0.02em; margin-top: 0.08em; }
+.mk__meta { display: flex; justify-content: space-between; padding: 0.5em 0; border-block: var(--rule); font-size: 0.78em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.mk__ready { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+.mk__ready i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--mint); }
+.mk__spec > div { display: flex; justify-content: space-between; gap: 0.5em; padding: 0.6em 0; border-bottom: 1px solid color-mix(in oklab, var(--ph-text) 30%, transparent); font-size: 0.85em; white-space: nowrap; }
+.mk__spec span { opacity: 0.75; }
+.mk__spec b { font-weight: 800; }
+.mk__why { margin-top: -0.2em; text-align: center; font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+/* live run */
+.mk--run .mk__kick { margin-top: 0.6em; }
+.mk__phase { font-size: 6.2em; margin-top: 0.15em; }
+.mk__timer { font-size: 9.6em; letter-spacing: -0.02em; }
+.mk__segs { display: flex; gap: 0.25em; margin-block: 0.6em; }
+.mk__segs i { height: 0.65em; border-radius: 1em; background: color-mix(in oklab, var(--ph-text) 25%, transparent); }
+.mk__segs i.is-done { background: var(--ph-text); }
+.mk__segs i.is-now { background: var(--mint); }
+.mk__stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5em; }
+.mk__stats > div { padding: 0.75em; border-radius: 1em; background: color-mix(in oklab, var(--ph-text) 13%, transparent); }
+.mk__stats b { display: block; font-size: 2.1em; line-height: 1; }
+.mk__stats small { font-size: 0.62em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.mk__ctl { display: flex; gap: 0.6em; align-items: center; margin-top: auto; }
+.mk__ctl .mk__go { flex: 1; margin: 0; padding: 0.75em; }
+.mk__pause { display: grid; place-items: center; width: 4em; height: 4em; border-radius: 50%; background: color-mix(in oklab, var(--ph-text) 16%, transparent); font-size: 0.95em; font-weight: 900; flex-shrink: 0; }
+/* reflection */
+.mk--rpe { gap: 0.6em; }
+.mk--rpe > .mk__kick:first-of-type { margin-top: 0.6em; }
+.mk__q { font-size: 3.5em; line-height: 0.88; }
+.mk__rpegrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4em; margin-top: 0.4em; }
+.mk__rpegrid span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 0.9em; background: color-mix(in oklab, var(--ph-text) 14%, transparent); font-size: 1.65em; }
+.mk__rpegrid .is-on, .mk__seg .is-on { background: var(--ph-text); color: var(--ph-bg); }
+.mk__scale { display: flex; justify-content: space-between; margin-top: -0.2em; font-size: 0.62em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.mk__seg { display: flex; padding: 0.25em; border-radius: 2em; background: color-mix(in oklab, var(--ph-text) 14%, transparent); }
+.mk__seg span { flex: 1; padding: 0.55em 0; border-radius: 2em; text-align: center; font-size: 1.1em; white-space: nowrap; }
+
+/* DailyRunner on the watch: a mock screen in a watch frame (no status bar) */
+.ph--wmock { padding: 1.5em 1.9em 1.6em; display: flex; flex-direction: column; gap: 0.35em; font-size: 1em; }
+.mk__wtop { display: flex; justify-content: space-between; font-family: var(--font); font-size: 1.05em; font-weight: 600; padding-inline: 0.6em; opacity: 0.9; }
+.ph--wmock .mk__kick { font-size: 0.95em; font-weight: 800; margin-top: 0.4em; }
+.mk__wbig { font-size: 8.4em; letter-spacing: -0.02em; }
+.mk__wbig small { font-size: 0.27em; letter-spacing: 0; }
+.mk__wsub { font-size: 1.15em; font-weight: 700; }
+.ph--wmock .mk__go { font-size: 1.8em; padding: 0.4em; }
+.mk__wphase { font-size: 4.4em; margin-top: 0.15em; }
+.mk--wrun .mk__wbig { font-size: 7.4em; }
+.mk--wrun .mk__segs { gap: 0.15em; margin-block: 0.4em 0.5em; }
+.mk--wrun .mk__segs i { height: 0.55em; }
+.mk--wrun .mk__stats b { font-size: 2.2em; }
+.mk--wrun .mk__stats small { font-size: 0.8em; }
+.mk--wrun .mk__stats > div { padding: 0.55em 0.75em; }
+.ph--themed.mk--walert { background: var(--mt-ink); color: var(--mt-bg); }
+.mk__alert { flex: 1; display: grid; place-content: center; text-align: center; gap: 0.5em; }
+.mk--walert .mk__wbig { font-size: 6.4em; }
+
+/* Circadia: the app's "morning" sky (Theme.swift SkyPhase.morning), light and dark */
+.ph--sky {
+  --sk-top: #FDEBD3; --sk-bottom: #FAF7F2; --sk-accent: #A85612;
+  --sk-sleep: #4A4EA6; --sk-light: #C77A12; --sk-up: #2E7D4F;
+  --sk-night: #2B2F6B; --sk-predawn: #7363AE; --sk-dawn: #EE9A74; --sk-morning: #F5B94F; --sk-day: #F8DC92;
+  --sk-afternoon: #F4C677; --sk-dusk: #E6854D; --sk-twilight: #9C5F8C;
+  --sk-card: rgba(255,255,255,0.78); --sk-pin: #ffffff;
+  --ph-text: #1d1d1f; --mk-sub: #6e6a66; --mk-edge: rgba(60,40,20,0.1); --mk-card: var(--sk-card);
+  gap: 0.75em;
+  font-size: 1.2em;
+  background: linear-gradient(var(--sk-top), var(--sk-bottom) 60%);
+}
+[data-theme="dark"] .ph--sky {
+  --sk-top: #2B2017; --sk-bottom: #13100D; --sk-accent: #F2AE6B;
+  --sk-sleep: #8F93EA; --sk-light: #F4B860; --sk-up: #7BD1A0;
+  --sk-night: #343A88; --sk-predawn: #6758A3; --sk-dawn: #E08C68; --sk-morning: #F0B04A; --sk-day: #F2D184;
+  --sk-afternoon: #EDBB6A; --sk-dusk: #DD7A44; --sk-twilight: #8E5582;
+  --sk-card: rgba(255,255,255,0.07); --sk-pin: #1E1F2A;
+  --ph-text: #f5f5f7; --mk-sub: #a8a29c; --mk-edge: rgba(255,255,255,0.1);
+}
+.ph--sky .mk__card { border-radius: 1.3em; }
+.ph--sky .mk__label { margin-top: 0.3em; }
+.ph--sky .mk__muted { margin: 0; font-size: 0.82em; line-height: 1.35; }
+.mk__nav--sky { justify-content: flex-end; gap: 0.6em; padding: 0.2em 0 0; margin: 0; border: 0; color: var(--sk-accent); font-weight: 600; }
+.mk__nav--sky span { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--sk-card); font-size: 0.95em; }
+.ph--sky .mk__h1 { font-size: 2.4em; margin-top: 0.3em; }
+.mk--ring .mk__h1 { margin-top: -0.6em; }
+.mk__greet { font-size: 1.45em; font-weight: 600; letter-spacing: -0.015em; }
+.ph--sky .mk__sub { margin-top: 0.15em; font-size: 0.9em; }
+.mk__glyph { display: grid; place-items: center; width: 1.6em; height: 1.6em; color: var(--sk-light); flex-shrink: 0; }
+.mk__glyph svg, .mk__pin svg { width: 100%; height: 100%; }
+.mk__glyph--wake, .mk__glyph--sleep { color: var(--sk-sleep); }
+/* today: the ring */
+.mk__ring { position: relative; width: 16em; height: 16em; margin: 0.3em auto 0; }
+.mk__band { position: absolute; inset: 0.4em; border-radius: 50%; background: var(--sky);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.7em), #000 calc(100% - 1.65em));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 1.7em), #000 calc(100% - 1.65em)); }
+.mk__pin { position: absolute; display: grid; place-items: center; width: 2em; height: 2em; padding: 0.42em; translate: -50% -50%; border-radius: 50%; background: var(--sk-pin); color: var(--sk-light); box-shadow: 0 0.15em 0.4em rgba(0,0,0,0.18); }
+.mk__pin--wake, .mk__pin--sleep { color: var(--sk-sleep); }
+.mk__pinlabel { position: absolute; translate: -50% -50%; font-size: 0.62em; font-weight: 600; color: var(--mk-sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mk__hand { position: absolute; width: 0.24em; height: 2.3em; translate: -50% -50%; border-radius: 1em; background: #fff; box-shadow: 0 0 0.2em rgba(0,0,0,0.3); }
+.mk__score { position: absolute; inset: 0 0 0.6em; display: grid; place-content: center; justify-items: center; text-align: center; }
+.mk__score b { font-size: 3.6em; font-weight: 300; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mk__score span { font-size: 0.68em; color: var(--mk-sub); }
+.mk__note { margin: 0; text-align: center; font-size: 0.75em; color: var(--mk-sub); }
+.mk__skytabs { display: flex; justify-content: space-around; margin: auto -0.2em 0; padding: 0.35em; border-radius: 2em; background: var(--sk-card); border: 1px solid var(--mk-edge); box-shadow: 0 0.2em 0.8em rgba(0,0,0,0.06); }
+.mk__skytabs span { flex: 1; text-align: center; padding: 0.55em 0; border-radius: 2em; font-size: 0.72em; font-weight: 600; color: var(--mk-sub); }
+.mk__skytabs .is-on { background: color-mix(in oklab, var(--sk-accent) 14%, transparent); color: var(--sk-accent); }
+/* right now: a recommendation card */
+.mk__rec { display: grid; gap: 0.6em; }
+.mk__rec > b { font-size: 1.3em; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.mk__rec > p { margin: 0; font-size: 0.88em; line-height: 1.4; }
+.mk__rec .mk__glyph { color: var(--sk-accent); }
+.mk__now { padding: 0.3em 0.75em; border-radius: 2em; background: color-mix(in oklab, var(--sk-accent) 15%, transparent); color: var(--sk-accent); font-size: 0.75em; font-weight: 700; }
+.mk__lightcheck { justify-self: start; font-size: 0.85em; font-weight: 600; color: var(--sk-accent); }
+.mk__lightcheck::before { content: "◎ "; }
+.mk__whybox { display: flex; justify-content: space-between; padding: 0.75em 0.85em; border-radius: 0.9em; background: color-mix(in oklab, var(--sk-accent) 8%, transparent); font-size: 0.82em; font-weight: 500; }
+.mk__whybox i { font-style: normal; color: var(--mk-sub); }
+.mk__recfoot { display: flex; align-items: center; gap: 0.4em; font-size: 0.75em; color: var(--mk-sub); }
+.mk__recfoot > span:first-child { flex: 1; }
+.mk__btn { padding: 0.45em 0.9em; border-radius: 2em; background: color-mix(in oklab, var(--sk-accent) 14%, transparent); color: var(--sk-accent); font-weight: 600; }
+.mk__btn.is-on { background: var(--sk-accent); color: #fff; }
+[data-theme="dark"] .mk__btn.is-on { color: #1d1d1f; }
+.mk__skystrip { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 0.9em 0.4em; }
+.mk__skystrip span { display: block; font-size: 0.68em; color: var(--mk-sub); }
+.mk__skystrip b { font-size: 0.85em; font-weight: 600; }
+/* tomorrow: forecast */
+.mk__fc { display: grid; gap: 0.85em; }
+.mk__big { display: block; font-size: 3.1em; font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mk__big--sm { font-size: 1.8em; }
+.mk__badge { align-self: flex-start; padding: 0.35em 0.7em; border-radius: 2em; background: color-mix(in oklab, var(--sk-up) 14%, transparent); color: var(--sk-up); font-size: 0.75em; font-weight: 700; }
+.mk__step { display: flex; align-items: center; gap: 0.7em; font-size: 0.88em; line-height: 1.3; }
+.mk__step > span:nth-child(2) { flex: 1; }
+.mk__step b { font-size: 0.9em; font-weight: 600; color: var(--mk-sub); }
+.mk__step b.is-up { color: var(--sk-up); }
+/* trends */
+.mk__seg--sky { background: color-mix(in oklab, var(--ph-text) 8%, transparent); padding: 0.2em; }
+.mk__seg--sky span { padding: 0.45em 0; font-size: 0.82em; font-weight: 600; }
+.mk__seg--sky .is-on { background: var(--sk-pin); color: var(--ph-text); box-shadow: 0 0.1em 0.3em rgba(0,0,0,0.1); }
+.mk__chartcard { display: grid; gap: 0.5em; }
+.mk__chartcard b { font-size: 1em; font-weight: 600; }
+.mk__chart { width: 100%; height: auto; overflow: visible; }
+.mk__chart polyline { fill: none; stroke: var(--sk-sleep); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.mk__dots circle { fill: color-mix(in oklab, var(--sk-sleep) 40%, transparent); }
+.mk__bandrect { fill: color-mix(in oklab, var(--sk-sleep) 14%, transparent); }
+.mk__up { font-size: 0.8em; font-weight: 600; color: var(--sk-up); }
+
 /* --------------------------------------------------------------- Experience */
 .timeline { display: grid; border-top: 1px solid var(--line); }
 .tl-item {

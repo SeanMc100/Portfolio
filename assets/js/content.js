@@ -369,34 +369,203 @@ window.SITE = {
     {
       id: "dailyrunner",
       name: "DailyRunner",
-      tagline: "Description coming soon.", // TODO
-      platform: ["iOS"],
-      status: "dev", // TODO — "live" | "beta" | "dev" | "concept"
-      year: "", // TODO
-      role: "", // TODO
-      stack: [], // TODO
-      accent: "#FF6A3D", // TODO — the app's brand color
+      tagline: "A daily running habit that reads your recovery each morning. It can make today's run easier, never harder.",
+      platform: ["iOS", "watchOS"],
+      status: "dev",
+      year: "2026",
+      role: "Solo: research, design, development",
+      stack: ["Swift", "SwiftUI", "SwiftData", "HealthKit", "WatchConnectivity", "WidgetKit"],
+      accent: "#1E3BFF", // "Cobalt", the app's electric blue
+      icon: "assets/img/dailyrunner/icon.png",
+      mockTheme: { bg: "#1E3BFF", ink: "#FFFFFF", look: "cobalt" }, // white on cobalt, Archivo condensed caps
       featured: false,
-      links: { appStore: null, caseStudy: null, github: null }, // TODO
-      devices: [{ type: "phone", screens: [null, null, null] }], // TODO — assets/img/dailyrunner/
-      highlights: [], // TODO
-      sections: [], // TODO — problem / approach / outcome
+      links: { appStore: null, caseStudy: null, github: null },
+      devices: [
+        {
+          type: "phone",
+          // Simplified mock screens modeled on the "Cobalt" design in
+          // ~/Downloads/DailyRunner/docs/mockups/redesign-combined.html
+          screens: [
+            {
+              mock: "masthead",
+              title: "Today",
+              date: ["Fri · Oct 10", "Week 9 · Day 5"],
+              streak: "12",
+              streakLabel: "Day streak",
+              mast: ["22 min", "easy"],
+              meta: ["Standard", "Level 9", "Run/walk"],
+              ready: "Green · ready to run",
+              rows: [
+                ["Structure", "3:00 run / 0:30 walk × 6"],
+                ["Heart rate", "128–145 bpm"],
+                ["Easy pace", "12:30–14:00 /mi"],
+              ],
+              cta: "Start run",
+              why: "Why this run?",
+            },
+            {
+              mock: "run",
+              title: "Live run",
+              eyebrow: "Block 3 of 6 · Next: walk 0:30",
+              phase: "Run",
+              timer: "2:14",
+              blocks: 6, // run blocks, each followed by a walk
+              current: 3,
+              stats: [["138", "BPM"], ["12:48", "/mi"], ["8:41", "Total"]],
+              cta: "Hold to end",
+            },
+            {
+              mock: "rpe",
+              title: "Reflection",
+              eyebrow: "Nice work · 22:04 · 2.1 mi",
+              question: ["How hard did", "that feel?"],
+              selected: 4,
+              scale: ["Very easy", "All out"],
+              groups: [
+                { label: "Compared to what you expected", options: ["Easier", "About right", "Harder"], on: 1 },
+                { label: "Any pain?", options: ["None", "A little", "Yes"], on: 0 },
+              ],
+              cta: "Save",
+            },
+          ],
+          captions: ["Today", "Live run", "Reflection"],
+        },
+        {
+          type: "watch",
+          screens: [
+            { mock: "wtoday", title: "Today", top: ["12 days", "7:12"], kicker: "Today · Standard · L9", big: "22", unit: "min", sub: "3:00 run / 0:30 walk × 6", cta: "Start" },
+            { mock: "wrun", title: "Live run", top: ["3 / 6", "♥ 138"], phase: "Run", timer: "2:14", blocks: 6, current: 3, stats: [["12:48", "/mi"], ["13:19", "To go"]] },
+            { mock: "walert", title: "Ease up", top: ["3 / 6", "♥ 152"], words: ["Ease", "up"], sub: "Heart rate above 148" },
+          ],
+          captions: ["Today", "Live run", "Ease-up alert"],
+        },
+      ],
+      highlights: [
+        { value: "22 levels", label: "A run/walk ladder from 30-second intervals to 30 minutes continuous" },
+        { value: "Down only", label: "Morning readiness can shorten today's run but never lengthen it" },
+        { value: "Every rule", label: "Tied to a cited study and an evidence grade in a 700-line research spec" },
+      ],
+      sections: [
+        {
+          title: "Problem",
+          body: "Beginner running plans are fixed calendars. Week three says run longer whether you slept four hours, are coming down with something or have a sore shin. People either push through and get hurt, or miss a day, feel behind and quit. A daily habit needs a plan that bends to the day without ever getting more aggressive.",
+        },
+        {
+          title: "Approach",
+          body: "I started with research, not screens: a spec built on the published individualized training trials, with every threshold graded by its evidence. Each morning, overnight HRV, resting heart rate, sleep and wrist temperature set a green, amber or red day. Without a watch, a 4-tap check-in does the same. Readiness can only make the run shorter. After each run, a one-screen reflection of effort, expectation and pain feeds a weekly review, and you level up only after a whole week of good signals. Bad days get a 10-minute minimum run or a streak-protected rest, so the habit survives. The \"Cobalt\" look, white on electric blue with condensed caps, is built to read at a glance mid-stride.",
+        },
+        {
+          title: "Outcome",
+          body: "I'm building it solo for iPhone and Apple Watch. All the training logic lives in a pure-Swift package shared by both apps, with 64 unit tests and a command-line simulator for playing out weeks of training. Runs record as HealthKit workouts on either device, with voice cues on the phone, wrist haptics on the watch and a watch-face complication showing today's run. It's in development: my first real-world run on it, on Oct 10, 2026, made reliable audio cues and an on-watch run review the next two priorities.",
+        },
+      ],
     },
     {
       id: "circadia",
       name: "Circadia",
-      tagline: "Description coming soon.", // TODO
+      tagline: "A coach for your body clock. It reads your sleep and daylight, then tells you what to do, when, and why it works.",
       platform: ["iOS"],
-      status: "dev", // TODO — "live" | "beta" | "dev" | "concept"
-      year: "", // TODO
-      role: "", // TODO
-      stack: [], // TODO
-      accent: "#E0A800", // TODO — the app's brand color
+      status: "dev",
+      year: "2026",
+      role: "Solo: concept, design, development",
+      stack: ["Swift", "SwiftUI", "SwiftData", "HealthKit", "WeatherKit", "WidgetKit"],
+      accent: "#4A4EA6", // the app's sleep indigo
+      icon: "assets/img/circadia/icon.png",
+      mockTheme: { look: "sky" }, // the app's "morning" sky gradient, light and dark
       featured: false,
-      links: { appStore: null, caseStudy: null, github: null }, // TODO
-      devices: [{ type: "phone", screens: [null, null, null] }], // TODO — assets/img/circadia/
-      highlights: [], // TODO
-      sections: [], // TODO — problem / approach / outcome
+      links: { appStore: null, caseStudy: null, github: null },
+      devices: [
+        {
+          type: "phone",
+          // Simplified mock screens modeled on the current SwiftUI views in
+          // ~/Downloads/Project Circadia (not its Screenshots/ folder, which is the old UI).
+          // All four use the app's "morning" sky palette.
+          screens: [
+            {
+              mock: "ring",
+              title: "Today",
+              greeting: "Good morning",
+              date: "Monday, October 19",
+              score: "84",
+              caption: "alignment estimate",
+              now: 460, // minutes after midnight, for the white "now" hand
+              wake: 420,
+              bed: 1395,
+              pins: [
+                { kind: "wake", at: 420, label: "7a" },
+                { kind: "light", at: 570, label: "9:30a" },
+                { kind: "caffeine", at: 840, label: "2p" },
+                { kind: "dim", at: 1260, label: "9p" },
+                { kind: "sleep", at: 1395, label: "11:15p" },
+              ],
+              note: "Your ideal day. Tap an icon to see when and why.",
+            },
+            {
+              mock: "suggest",
+              title: "Right now",
+              section: "Right now",
+              urgency: "Now",
+              heading: "Go outside now for about 30 minutes",
+              body: "It's overcast, so today's goal is a longer 30 minutes. Window until 9:30 AM.",
+              check: "Check how bright it is",
+              why: "Why this works",
+              criteria: "30 min outside",
+              skip: "Skip",
+              done: "Done",
+              sky: [["Sunrise", "7:58 AM"], ["Sunset", "6:47 PM"], ["Sky", "Overcast"]],
+            },
+            {
+              mock: "forecast",
+              title: "Tomorrow",
+              section: "Tomorrow",
+              lead: "Tomorrow could be",
+              projected: "88",
+              change: "▲ 4 vs today",
+              steps: [
+                { kind: "light", text: "30 min outside by 9:30 AM", points: "+3" },
+                { kind: "caffeine", text: "Last caffeine by 2:00 PM", points: "keep" },
+                { kind: "dim", text: "Dim the lights from 9:00 PM", points: "+1" },
+                { kind: "sleep", text: "In bed by 11:15 PM", points: "keep" },
+              ],
+              footnote: "Repeating last night's timing with no more outdoor light today would give about 84.",
+            },
+            {
+              mock: "trend",
+              title: "Trends",
+              ranges: ["7d", "30d", "90d"],
+              range: 1,
+              card: "Alignment estimate",
+              cardSub: "Dots: each day. Line: 7-day average.",
+              value: "84",
+              change: "▲ 6 since Sep 19",
+              days: [62, 70, 58, 66, 71, 64, 69, 73, 60, 72, 75, 70, 68, 77, 74, 79, 71, 76, 80, 74, 78, 82, 77, 81, 85, 79, 83, 86, 82, 84],
+              card2: "Sleep midpoint vs baseline",
+              card2Sub: "Shaded band: baseline ±30 min. Higher is later.",
+              mids: [52, 48, 60, 45, 50, 66, 70, 47, 44, 49, 46, 58, 62, 45],
+            },
+          ],
+          captions: ["Today", "Right now", "Tomorrow", "Trends"],
+        },
+      ],
+      highlights: [
+        { value: "140", label: "Unit tests across the circadian model, engines and Light Check" },
+        { value: "0 servers", label: "Deterministic, on-device logic. No accounts and no third-party code" },
+        { value: "2 modes", label: "Reads sleep from an Apple Watch, or you log it on iPhone alone" },
+      ],
+      sections: [
+        {
+          title: "Problem",
+          body: "Most sleep apps grade the night after it's over. But the things that set your body clock, like when you see daylight, when you dim the lights and how steady your wake time is, all happen during the day. Nothing tells you when to do them, or whether doing them made any difference for you.",
+        },
+        {
+          title: "Approach",
+          body: "Circadia reads your rhythm from Apple Health sleep and time in daylight, then turns it into a few timed actions: get outside by 9:30, last coffee by 2, dim the lights from 9. Each one knows the sunrise and the cloud cover, and comes with the mechanism behind it. Today is a 24-hour ring tinted like the sky, with each habit pinned to its time, and the whole app follows the sun, shifting its palette from pre-dawn to golden hour. Insights then check your own data for whether following a suggestion lined up with earlier sleep, stated as associations with sample sizes, never as proof.",
+        },
+        {
+          title: "Outcome",
+          body: "I'm building it solo in SwiftUI, with no accounts, servers or third-party dependencies, and every tunable number in one config file. An iPhone on its own records no sleep, so I added a phone-only mode where you log nights yourself. I also built home and lock screen widgets, a \"tomorrow could be\" forecast and Light Check, which turns the camera's exposure into an estimate of how strongly your light affects your clock. Light Check stays held back until it passes a validation against a reference meter on three iPhones. 140 unit tests cover the engine.",
+        },
+      ],
     },
     /* ---- Desktop ---- */
     {

@@ -38,9 +38,9 @@ Clean and intentional, in the spirit of Apple, Bevel and Linear. The default the
 - The résumé PDF is at `assets/McDonnell_Sean_Resume.pdf` and is linked from the site. It includes his phone number.
 
 ## Status / next session
-- **Next:** work through "Products to feature" below. All 7 are already stubbed in `content.js` (name, id, platform, accent), with `// TODO` on every field still to fill. The old placeholder apps are gone. Hero phones are `if-then`, `aristo` and `locus` for now. If/Then is done; Aristo is next.
+- **Next:** work through "Products to feature" below. All 7 are already stubbed in `content.js` (name, id, platform, accent), with `// TODO` on every field still to fill. The old placeholder apps are gone. Hero phones are `if-then`, `aristo` and `locus` for now. If/Then, Aristo, Locus, DailyRunner and Circadia are filled in (all as mock screens). The two desktop apps are next.
 - Still placeholders: the GitHub and App Store developer links in `person.socials`, and the Academy entry's dates and location.
-- **Preview:** sandboxed Python can't read `~/Downloads`. The `.claude/launch.json` server therefore serves a mirror in the session scratchpad, which must be rsynced after each edit. Opening `index.html` directly in a browser also works. Each session's mirror path differs, so add or update a launch config pointing at your own scratchpad.
+- **Preview:** sandboxed Python can't read `~/Downloads`. The `.claude/launch.json` server therefore serves a mirror in the session scratchpad, which must be rsynced after each edit. Opening `index.html` directly in a browser also works. Each session's mirror path differs, so add or update a launch config pointing at your own scratchpad. This session used `portfolio-runner` (port 4350).
 
 ## Products to feature (running todo)
 Seven products in total: five mobile and two desktop. Each one already has a card on the page under "Apps I've designed and shipped". Fill in each box, then add the images and update its entry in `content.js`.
@@ -94,43 +94,13 @@ Seven products in total: five mobile and two desktop. Each one already has a car
 - [ ] Outcome:
 - [ ] Added to `content.js`
 
-#### 4. DailyRunner
-- id: `dailyrunner` · images: `assets/img/dailyrunner/`
-- [ ] Tagline (one line):
-- [ ] Description (2–3 sentences):
-- [ ] Platform(s):
-- [ ] Status (Live / TestFlight / In development):
-- [ ] Year:
-- [ ] Role:
-- [ ] Stack:
-- [ ] Accent color (hex):
-- [ ] App Store / TestFlight link:
-- [ ] App icon
-- [ ] Screenshots (phone, 9:19.5), 3–5 screens
-- [ ] Highlights (3 bullets):
-- [ ] Problem:
-- [ ] Approach:
-- [ ] Outcome:
-- [ ] Added to `content.js`
+#### 4. DailyRunner ✅ done (Oct 19, 2026)
+- id: `dailyrunner` · images: `assets/img/dailyrunner/` (icon only)
+- Source: `~/Downloads/DailyRunner`. Oct 19, 2026: icon added (its placeholder icon from `scripts/make-icon.swift`), accent `#1E3BFF` (Cobalt), copy from its README, DECISIONS.md and RESEARCH.md. Mock screens follow its "Cobalt" design (`docs/mockups/redesign-combined.html`): `mockTheme: { bg, ink, look: "cobalt" }`, Archivo condensed caps (loaded from Google Fonts in both HTML files). 3 phone mocks (`masthead`, `run`, `rpe`) plus a watch device with 3 mocks (`wtoday`, `wrun`, `walert`), so it's listed as iOS · watchOS. Status `dev` (v0.1.0, first real run Oct 10, 2026); no store link yet.
 
-#### 5. Circadia
-- id: `circadia` · images: `assets/img/circadia/`
-- [ ] Tagline (one line):
-- [ ] Description (2–3 sentences):
-- [ ] Platform(s):
-- [ ] Status (Live / TestFlight / In development):
-- [ ] Year:
-- [ ] Role:
-- [ ] Stack:
-- [ ] Accent color (hex):
-- [ ] App Store / TestFlight link:
-- [ ] App icon
-- [ ] Screenshots (phone, 9:19.5), 3–5 screens
-- [ ] Highlights (3 bullets):
-- [ ] Problem:
-- [ ] Approach:
-- [ ] Outcome:
-- [ ] Added to `content.js`
+#### 5. Circadia ✅ done (Oct 19, 2026)
+- id: `circadia` · images: `assets/img/circadia/` (icon only)
+- Source: `~/Downloads/Project Circadia`. **Its `Screenshots/` folder is the old UI; Sean said not to use it.** Mocks are modeled on the current SwiftUI views instead (sky-gradient Today ring, recommendation card, "Tomorrow could be" forecast, Trends), all in the app's "morning" sky palette via `mockTheme: { look: "sky" }`, with light and dark variants. Oct 19, 2026: icon added, accent `#4A4EA6` (the app's sleep indigo), copy from its README, docs and code. Status `dev` (v0.1.0); no store link yet.
 
 ### Desktop apps
 #### 1. Digital Wellness Suite
