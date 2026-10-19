@@ -1023,6 +1023,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .p-section:last-child { border-bottom: 0; }
 .p-section h2 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.015em; }
 .p-section p { font-size: var(--fs-md); color: var(--text-2); max-width: 62ch; text-wrap: pretty; }
+.p-section .p-section__lede { color: var(--text); font-weight: 600; letter-spacing: -0.01em; margin-bottom: var(--s-4); }
+.p-points { list-style: none; display: grid; gap: var(--s-3); max-width: 62ch; }
+.p-points li { position: relative; padding-left: var(--s-5); font-size: var(--fs-base); color: var(--text-2); text-wrap: pretty; }
+.p-points li::before { content: ""; position: absolute; left: 0.25em; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--tint, var(--text-3)); }
 
 .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
 .gallery__label { font-size: var(--fs-sm); color: var(--text-2); font-weight: 500; margin-bottom: var(--s-4); }

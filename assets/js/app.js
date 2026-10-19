@@ -113,8 +113,13 @@
 
         ${p.highlights?.length ? `<div class="p-highlights">${p.highlights.map((h, k) => `<div class="p-highlight reveal" style="--delay:${k * 60}ms"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`).join("")}</div>` : ""}
 
-        <div class="p-sections">${p.sections
-          .map((s) => `<div class="p-section reveal"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></div>`)
+        <div class="p-sections" style="--tint:${esc(p.accent)}">${p.sections
+          .map(
+            (s) => `<div class="p-section reveal"><h2>${esc(s.title)}</h2><div>
+              ${s.lede ? `<p class="p-section__lede">${esc(s.lede)}</p>` : ""}
+              ${s.points ? `<ul class="p-points">${s.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>${esc(s.body)}</p>`}
+            </div></div>`
+          )
           .join("")}</div>
       </div>
 

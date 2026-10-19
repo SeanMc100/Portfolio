@@ -184,15 +184,34 @@ window.SITE = {
       sections: [
         {
           title: "Problem",
-          body: "Most people trying to break a habit like mindless scrolling, skipped workouts or stress eating lean on willpower, and willpower runs out. Existing habit apps track streaks and send reminders. They tell you what to do but ignore why the habit happens and who you need to become to keep the change.",
+          lede: "Willpower runs out, and habit apps don't plan for that.",
+          points: [
+            "Breaking habits like scrolling or stress eating usually leans on willpower",
+            "Most habit apps only track streaks and send reminders",
+            "None of them deal with why the habit happens",
+          ],
         },
         {
           title: "Approach",
-          body: "I built the app around two evidence-based ideas. Implementation intentions turn a goal into a pre-committed script: \"If I finish lunch, then I walk for 10 minutes.\" Identity anchoring ties every plan to who you're becoming, like The Calm or The Disciplined. The day runs as a closed loop: rehearse one plan each morning, check in each evening with one yes and one no, and watch every follow-through count as a vote toward an identity on the Mastery screen.",
+          lede: "Commit to the plan in advance, then tie it to who you're becoming.",
+          points: [
+            "If/then plans: \"If I finish lunch, then I walk for 10 minutes\"",
+            "Every plan is anchored to an identity, like The Calm",
+            "Mornings: rehearse one plan in under a minute",
+            "Evenings: a two-tap check-in",
+            "Each follow-through counts as a vote toward that identity",
+          ],
         },
         {
           title: "Outcome",
-          body: "I designed, built and shipped it solo with React Native and Expo, taking it from TestFlight to the App Store in August 2026. Two updates followed within two weeks, adding habit-specific reminders and a clearer evening check-in. It's free to download, with a 7-day trial and then a monthly or annual subscription. Plans stay on-device with AsyncStorage and sync through iCloud. I also designed and launched its marketing site at ifthenhabits.com.",
+          lede: "Designed, built and shipped solo. Live on the App Store.",
+          points: [
+            "React Native + Expo, from TestFlight to the App Store in Aug 2026",
+            "2 updates in 2 weeks: smarter reminders and a clearer check-in",
+            "Freemium: a 7-day trial, then a monthly or annual plan",
+            "Data stays on the device and syncs through iCloud",
+            "I also designed and launched ifthenhabits.com",
+          ],
         },
       ],
     },
@@ -264,15 +283,33 @@ window.SITE = {
       sections: [
         {
           title: "Problem",
-          body: "You finish a book and one line stops you cold. For a day or two it changes how you see things, then the next book starts and the line is buried. Highlighting and note apps are good at collecting, but nothing brings the idea back, so most of what moves us never gets the chance to actually change us.",
+          lede: "Great ideas get collected, then forgotten.",
+          points: [
+            "One line from a book can change how you see things, for about a day",
+            "Then the next book buries it",
+            "Note apps are good at collecting but never bring ideas back",
+          ],
         },
         {
           title: "Approach",
-          body: "I designed Aristo around what happens after the moment. Capture is one screen: the app opens already writing, and the source is optional. Ideas live in a deck ordered stalest-first, so the one you've gone longest without thinking about is always on top, with a question waiting under it. Reflections stay as your own notes on the idea, never an AI summary. The visual system is ink on paper: serif for the ideas, sans for everything else, and color used only as a signal.",
+          lede: "Built for what happens after the highlight.",
+          points: [
+            "Opens already writing, so capture is one screen",
+            "The deck shows the stalest idea first, with a question waiting",
+            "Reflections are in your own words, never an AI summary",
+            "Ink-on-paper look: serif for ideas, color used only as a signal",
+          ],
         },
         {
           title: "Outcome",
-          body: "I built and shipped it solo in SwiftUI and SwiftData, then went from 1.0 to 1.2 in two weeks, adding iCloud sync, a full appearance system with 26 backgrounds and 3 typefaces, and an optional one-time supporter purchase through RevenueCat. Nothing is locked behind it. On-device Apple Intelligence suggests tags, and I wrote a separate test harness to check whether the model's reflection questions were good enough to show. Everything stays on the device, with no account and no tracking.",
+          lede: "Shipped solo in SwiftUI, then 1.0 to 1.2 in two weeks.",
+          points: [
+            "Added iCloud sync, 26 backgrounds and 3 typefaces",
+            "An optional supporter purchase that locks nothing",
+            "On-device Apple Intelligence suggests tags",
+            "A custom test harness checks AI questions before users see them",
+            "No account and no tracking",
+          ],
         },
       ],
     },
@@ -354,15 +391,34 @@ window.SITE = {
       sections: [
         {
           title: "Problem",
-          body: "We're disturbed less by events than by our judgements about them, and the distress worth working on is the kind that's bigger than the facts support. Therapy skills like thought records and opposite action help with that, but they live in worksheets and workbooks, so they're rarely there in the moment you need them.",
+          lede: "Therapy skills work, but they're never at hand when you need them.",
+          points: [
+            "Distress is often bigger than the facts behind it",
+            "Tools like thought records help with exactly that",
+            "But they live in worksheets, not in the moment",
+          ],
         },
         {
           title: "Approach",
-          body: "Locus starts as a plain journal. After you save an entry, it offers to work through it with structured CBT, DBT and ACT skills, and a short guide asks a few questions to point you to the right one. The rule throughout is that you do the thinking: nothing writes a balanced thought or a reframe for you. A safety check runs on every entry and every step, showing crisis resources without ever blocking you. A morning plan and evening review bookend the day, so the deciding gets done early and the app can stay closed.",
+          lede: "A plain journal that helps you think without doing the thinking for you.",
+          points: [
+            "Write first, then work through it with CBT, DBT or ACT",
+            "A short guide points you to the right skill",
+            "Nothing writes your reframe for you",
+            "A safety check shows crisis resources and never blocks you",
+            "A morning plan and evening review bookend the day",
+          ],
         },
         {
           title: "Outcome",
-          body: "I built it solo in SwiftUI with two SwiftData stores: journal entries sync through iCloud, while skills work stays local-only with file protection. Optional AI runs on Apple's on-device model behind guardrails, timeouts and offline fallbacks. I also built and then removed an AI \"coach\" after testing it on 29 real-world cases and finding it gave harmful advice for real hardship, replacing it with a static method guide. A full UI test suite covers every flow, and a PIN-locked demo mode runs on a separate store, so real entries are never touched.",
+          lede: "Built solo in SwiftUI. Now on TestFlight.",
+          points: [
+            "Journal entries sync through iCloud, and skills work stays on the device",
+            "Optional AI runs on Apple's on-device model, with guardrails",
+            "I cut an AI coach after 29 test cases showed it gave harmful advice",
+            "UI tests cover every flow",
+            "A PIN-locked demo mode never touches real entries",
+          ],
         },
       ],
     },
@@ -448,15 +504,34 @@ window.SITE = {
       sections: [
         {
           title: "Problem",
-          body: "Beginner running plans are fixed calendars. Week three says run longer whether you slept four hours, are coming down with something or have a sore shin. People either push through and get hurt, or miss a day, feel behind and quit. A daily habit needs a plan that bends to the day without ever getting more aggressive.",
+          lede: "Beginner plans don't care how you slept.",
+          points: [
+            "Fixed calendars ask the same of you whether you're rested or sick",
+            "People push through and get hurt, or fall behind and quit",
+            "A daily habit needs a plan that bends but never pushes harder",
+          ],
         },
         {
           title: "Approach",
-          body: "I started with research, not screens: a spec built on the published individualized training trials, with every threshold graded by its evidence. Each morning, overnight HRV, resting heart rate, sleep and wrist temperature set a green, amber or red day. Without a watch, a 4-tap check-in does the same. Readiness can only make the run shorter. After each run, a one-screen reflection of effort, expectation and pain feeds a weekly review, and you level up only after a whole week of good signals. Bad days get a 10-minute minimum run or a streak-protected rest, so the habit survives. The \"Cobalt\" look, white on electric blue with condensed caps, is built to read at a glance mid-stride.",
+          lede: "Research first, then a plan that adapts every morning.",
+          points: [
+            "Every threshold is backed by a graded study",
+            "HRV, resting heart rate, sleep and temperature make each day green, amber or red",
+            "No watch? A 4-tap check-in does the same job",
+            "Readiness can shorten a run but never lengthen it",
+            "You level up only after a full week of good signals",
+            "Bad days get a 10-minute run or a rest that protects the streak",
+          ],
         },
         {
           title: "Outcome",
-          body: "I'm building it solo for iPhone and Apple Watch. All the training logic lives in a pure-Swift package shared by both apps, with 64 unit tests and a command-line simulator for playing out weeks of training. Runs record as HealthKit workouts on either device, with voice cues on the phone, wrist haptics on the watch and a watch-face complication showing today's run. It's in development: my first real-world run on it, on Oct 10, 2026, made reliable audio cues and an on-watch run review the next two priorities.",
+          lede: "In development for iPhone and Apple Watch.",
+          points: [
+            "A shared pure-Swift training engine with 64 unit tests",
+            "A command-line simulator plays out weeks of training",
+            "HealthKit workouts, voice cues, wrist haptics and a watch complication",
+            "The first real run (Oct 10, 2026) set the next priorities",
+          ],
         },
       ],
     },
@@ -555,15 +630,34 @@ window.SITE = {
       sections: [
         {
           title: "Problem",
-          body: "Most sleep apps grade the night after it's over. But the things that set your body clock, like when you see daylight, when you dim the lights and how steady your wake time is, all happen during the day. Nothing tells you when to do them, or whether doing them made any difference for you.",
+          lede: "Sleep apps grade the night, but your body clock is set during the day.",
+          points: [
+            "Daylight, dim evenings and a steady wake time drive your rhythm",
+            "Nothing tells you when to do them",
+            "Or whether they worked for you",
+          ],
         },
         {
           title: "Approach",
-          body: "Circadia reads your rhythm from Apple Health sleep and time in daylight, then turns it into a few timed actions: get outside by 9:30, last coffee by 2, dim the lights from 9. Each one knows the sunrise and the cloud cover, and comes with the mechanism behind it. Today is a 24-hour ring tinted like the sky, with each habit pinned to its time, and the whole app follows the sun, shifting its palette from pre-dawn to golden hour. Insights then check your own data for whether following a suggestion lined up with earlier sleep, stated as associations with sample sizes, never as proof.",
+          lede: "Turn your rhythm into a few timed actions.",
+          points: [
+            "Reads sleep and daylight from Apple Health",
+            "Suggests timed actions: outside by 9:30, last coffee by 2",
+            "Each adjusts to sunrise and cloud cover, and explains why",
+            "A 24-hour sky ring pins each habit to its time",
+            "Insights show what lined up with better sleep, with sample sizes",
+          ],
         },
         {
           title: "Outcome",
-          body: "I'm building it solo in SwiftUI, with no accounts, servers or third-party dependencies, and every tunable number in one config file. An iPhone on its own records no sleep, so I added a phone-only mode where you log nights yourself. I also built home and lock screen widgets, a \"tomorrow could be\" forecast and Light Check, which turns the camera's exposure into an estimate of how strongly your light affects your clock. Light Check stays held back until it passes a validation against a reference meter on three iPhones. 140 unit tests cover the engine.",
+          lede: "Built solo in SwiftUI, with no accounts and no servers.",
+          points: [
+            "A phone-only mode for people without a watch",
+            "Widgets and a \"tomorrow could be\" forecast",
+            "Light Check uses the camera to estimate light exposure",
+            "It stays held back until it's validated against a reference meter",
+            "140 unit tests cover the engine",
+          ],
         },
       ],
     },
