@@ -94,7 +94,8 @@ window.SITE = {
                 captions: optional label under each screen in the project gallery.
                 The first screen of the first device is used on the home card.
      accent:    tints the card, the placeholder screens, and the project page.
-     featured:  true → full-width card on the home page.                  */
+     featured:  true → full-width card on the home page.
+     hidden:    true → left off the site (card, filter, project page).    */
   projects: [
     /* ---- Mobile ---- */
     {
@@ -664,6 +665,7 @@ window.SITE = {
     /* ---- Desktop ---- */
     {
       id: "digital-wellness-suite",
+      hidden: true, // not ready yet — remove once filled in
       name: "Digital Wellness Suite",
       tagline: "Description coming soon.", // TODO
       platform: ["Windows"],
@@ -680,6 +682,7 @@ window.SITE = {
     },
     {
       id: "essentialist",
+      hidden: true, // not ready yet — remove once filled in
       name: "Essentialist",
       tagline: "Description coming soon.", // TODO
       platform: ["Windows"],

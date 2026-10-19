@@ -5,7 +5,8 @@
    ========================================================================== */
 
 (function () {
-  const { person, stats, sections, disciplines, projects, experience } = window.SITE;
+  const { person, stats, sections, disciplines, experience } = window.SITE;
+  const projects = window.SITE.projects.filter((p) => !p.hidden);
   const page = document.body.dataset.page;
   const $ = (sel, root = document) => root.querySelector(sel);
   const mount = (name, html) => {

@@ -103,6 +103,8 @@ Seven products in total: five mobile and two desktop. Each one already has a car
 - Source: `~/Downloads/Project Circadia`. **Its `Screenshots/` folder is the old UI; Sean said not to use it.** Mocks are modeled on the current SwiftUI views instead (sky-gradient Today ring, recommendation card, "Tomorrow could be" forecast, Trends), all in the app's "morning" sky palette via `mockTheme: { look: "sky" }`, with light and dark variants. Oct 19, 2026: icon added, accent `#4A4EA6` (the app's sleep indigo), copy from its README, docs and code. Status `dev` (v0.1.0); no store link yet.
 
 ### Desktop apps
+Both are set to `hidden: true` in `content.js` (Oct 19, 2026) until Sean has their info. Remove the flag to bring a card back.
+
 #### 1. Digital Wellness Suite
 - id: `digital-wellness-suite` · images: `assets/img/digital-wellness-suite/`
 - [ ] Tagline (one line):
