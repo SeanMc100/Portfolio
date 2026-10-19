@@ -1,0 +1,261 @@
+/* ==========================================================================
+   MOTION — entrance choreography, reveal-on-scroll and scroll-linked
+   effects. motion.js sets the custom properties (--tx, --cp, --lit …);
+   every default here is the finished, static state, so the page reads
+   correctly without JS or with reduced motion.
+   ========================================================================== */
+
+/* Registered so keyframes can interpolate them (unregistered ones snap). */
+@property --rise { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --bob  { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --spin { syntax: "<angle>";  inherits: false; initial-value: 0deg; }
+
+/* Cross-page fade, plus the app icon morphing from card to case study. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out); }
+::view-transition-group(*) { animation-duration: 650ms; animation-timing-function: var(--ease-expo); }
+
+/* --------------------------------------------------------------- Keyframes */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+}
+@keyframes word-up {
+  from { transform: translateY(110%); }
+}
+/* Stage opens like a window, PayPal-style. Ends on an outset inset so the
+   frame's shadow isn't clipped while the animation holds its last frame. */
+@keyframes stage-in {
+  from { clip-path: inset(12% 9% 12% 9% round 56px); opacity: 0; }
+  to   { clip-path: inset(-80px round var(--r-xl)); opacity: 1; }
+}
+@keyframes device-in {
+  from { --rise: 160px; --spin: var(--from-spin, 0deg); opacity: 0; }
+}
+@keyframes bob {
+  0%, 100% { --bob: 0px; }
+  50%      { --bob: -9px; }
+}
+@keyframes aurora {
+  to { transform: rotate(28deg) scale(1.18); }
+}
+@keyframes nav-in {
+  from { transform: translateY(-100%); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 900ms var(--ease-expo),
+    transform var(--dur-slow) var(--ease-expo),
+    filter 900ms var(--ease-expo);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+
+/* Stats cells cascade in after their container */
+.stats.reveal .stat { opacity: 0; transform: translateY(14px); transition: opacity 800ms var(--ease-expo), transform 900ms var(--ease-expo); }
+.stats.reveal.is-in .stat { opacity: 1; transform: none; }
+.stats .stat:nth-child(2) { transition-delay: 90ms; }
+.stats .stat:nth-child(3) { transition-delay: 180ms; }
+.stats .stat:nth-child(4) { transition-delay: 270ms; }
+
+/* --------------------------------------------------------------------- Nav */
+.nav { animation: nav-in 900ms var(--ease-expo) both; }
+/* Reading progress, a hairline under the nav */
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--bar, var(--accent));
+  transform: scaleX(var(--sp, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------- Split headlines */
+.split-w { display: inline-block; white-space: nowrap; }
+/* Display headings: each word rises out of its own mask */
+.split-mask .split-w { overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.split-mask .split-w > span {
+  display: inline-block;
+  animation: word-up 1100ms var(--ease-expo) both;
+  animation-delay: calc(var(--base, 0ms) + var(--i) * 80ms);
+}
+/* Section headings light up word by word as they scroll in, like Klarna */
+.illum .split-w { opacity: calc(0.14 + 0.86 * var(--lit, 1)); transition: opacity 120ms linear; }
+
+/* -------------------------------------------------------------------- Hero */
+.hero .role-list li { animation: fade-up 900ms var(--ease-expo) both; }
+.hero .role-list li:nth-child(1) { animation-delay: 340ms; }
+.hero .role-list li:nth-child(2) { animation-delay: 410ms; }
+.hero .role-list li:nth-child(3) { animation-delay: 480ms; }
+
+.showcase { animation: stage-in 1400ms var(--ease-expo) 80ms backwards; }
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  background:
+    radial-gradient(28% 26% at 32% 38%, color-mix(in oklab, var(--c2) 34%, transparent), transparent 70%),
+    radial-gradient(24% 24% at 70% 64%, color-mix(in oklab, var(--c3) 30%, transparent), transparent 70%),
+    radial-gradient(22% 22% at 40% 76%, color-mix(in oklab, var(--c1) 26%, transparent), transparent 70%);
+  filter: blur(24px);
+  translate: calc(var(--gx, 0) * -22px) calc(var(--gy, 0) * -22px);
+  animation: aurora 16s var(--ease-in-out) infinite alternate;
+  pointer-events: none;
+}
+.hero-caption { animation: fade-up 900ms var(--ease-expo) 1000ms both; }
+
+/* Fanned phones (hero showcase + case-study hero) fly in, then idle.
+   --tx/--ty come from motion.js (pointer + scroll parallax). */
+.showcase .device,
+.fan:not(.fan--flat) .device {
+  translate: var(--tx, 0px) calc(var(--ty, 0px) + var(--rise) + var(--bob));
+  rotate: var(--spin);
+  animation:
+    device-in 1300ms var(--ease-expo) var(--d, 0ms) backwards,
+    bob 6s var(--ease-in-out) calc(var(--d, 0ms) + 1300ms) infinite;
+}
+.showcase .is-center, .fan .is-center { --d: 260ms; }
+.showcase .is-left,   .fan .is-left   { --d: 420ms; --from-spin: 9deg; }
+.showcase .is-right,  .fan .is-right  { --d: 500ms; --from-spin: -9deg; }
+.showcase .is-left .device__body,  .fan .is-left .device__body,
+.showcase .is-right .device__body, .fan .is-right .device__body { will-change: transform; }
+/* Stagger the idle bob so the phones never move in lockstep */
+.showcase .is-left,  .fan .is-left  { animation-duration: 1300ms, 7s; }
+.showcase .is-right, .fan .is-right { animation-duration: 1300ms, 6.5s; }
+
+/* -------------------------------------------------------- Spotlight hover
+   A soft light follows the cursor across cards (--mx/--my from motion.js). */
+.card__stage::before,
+.discipline::before,
+.p-next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--tint, var(--accent)) 18%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+  pointer-events: none;
+}
+.card:hover .card__stage::before,
+.discipline:hover::before,
+.p-next:hover::before { opacity: 1; }
+.discipline, .p-next { position: relative; isolation: isolate; }
+.discipline::before, .p-next::before { z-index: -1; }
+
+/* -------------------------------------------------------------- Work cards */
+/* Cards open from a smaller window as they arrive */
+.card.reveal {
+  clip-path: inset(9% 5% 0 5% round var(--r-xl));
+  filter: none;
+  transition:
+    opacity 900ms var(--ease-expo),
+    transform var(--dur-slow) var(--ease-expo),
+    clip-path 1300ms var(--ease-expo),
+    box-shadow 500ms var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.card.reveal.is-in { clip-path: inset(-60px round var(--r-xl)); }
+.card.reveal.is-in:hover { transform: translateY(-6px); transition-delay: 0ms; }
+
+/* Devices drift through the stage as the card scrolls (--cp: -1 → 1) */
+.card__stage .device { translate: 0 calc(var(--cp, 0) * 26px); transition: transform 700ms var(--ease), scale 700ms var(--ease-expo); }
+.card__stage .device.is-secondary { translate: 0 calc(var(--cp, 0) * 54px); }
+.card:hover .card__stage .device.is-primary { scale: 1.035; }
+.card:hover .card__stage .device.is-secondary { scale: 1.02; }
+
+/* --------------------------------------------------------------- Timeline */
+/* A rail fills as you read; each role lights up when you reach it. */
+.timeline { position: relative; padding-left: var(--s-6); }
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.timeline::after {
+  background: linear-gradient(180deg, var(--accent), color-mix(in oklab, var(--accent) 60%, var(--beta)));
+  transform: scaleY(var(--tp, 1));
+  transform-origin: top;
+}
+.tl-item { position: relative; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-6) + 1px);
+  top: calc(var(--s-6) + 6px);
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-strong);
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease), box-shadow 400ms var(--ease), scale 500ms var(--ease-expo);
+}
+.tl-item > * { transition: opacity 500ms var(--ease); }
+.timeline.is-tracking .tl-item:not(.is-lit) > * { opacity: 0.32; }
+.timeline.is-tracking .tl-item.is-lit::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+  scale: 1.1;
+}
+
+/* ----------------------------------------------------------------- Contact */
+/* Grows to full size as it scrolls into place (--k: 0 → 1) */
+.contact { scale: calc(0.9 + 0.1 * var(--k, 1)); transform-origin: 50% 100%; }
+
+/* ---------------------------------------------------------------- Buttons */
+.btn { transition: transform 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease), translate 600ms var(--ease-expo); }
+.btn svg { transition: transform 300ms var(--ease-expo); }
+.btn:hover .i-arrow { transform: translateX(3px); }
+.btn:hover .i-external { transform: translate(2px, -2px); }
+
+/* ------------------------------------------------------------ Project page */
+.p-hero { animation: stage-in 1400ms var(--ease-expo) 60ms backwards; }
+.p-hero__copy > * { animation: fade-up 1000ms var(--ease-expo) both; }
+.p-hero__copy > :nth-child(1) { animation-delay: 220ms; }
+.p-hero__copy > :nth-child(2) { animation: none; }
+.p-hero__copy > :nth-child(3) { animation-delay: 520ms; }
+.p-hero__copy > :nth-child(4) { animation-delay: 600ms; }
+.p-hero__copy > :nth-child(5) { animation-delay: 680ms; }
+.p-hero .h-display { --base: 300ms; }
+
+/* Gallery screens rise one after another */
+.gallery > .reveal .gallery__track > * {
+  opacity: 0;
+  translate: 0 56px;
+  transition: opacity 900ms var(--ease-expo), translate 1200ms var(--ease-expo);
+  transition-delay: calc(200ms + var(--i, 0) * 90ms);
+}
+.gallery > .reveal.is-in .gallery__track > * { opacity: 1; translate: 0 0; }
+
+/* ---------------------------------------------------------- Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal, .card.reveal, .stats.reveal .stat { opacity: 1; transform: none; filter: none; clip-path: none; }
+  .gallery > .reveal .gallery__track > * { opacity: 1; translate: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

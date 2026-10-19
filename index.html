@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sean McDonnell — iOS Developer, Designer & PM</title>
+  <meta name="description" content="Portfolio of Sean McDonnell: iOS apps, product design, and project management." />
+  <meta name="theme-color" content="#fbfbfd" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%231d1d1f%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22-apple-system,Helvetica,sans-serif%22 font-size=%2213%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ESM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
+</head>
+<body data-page="home">
+  <!-- Every block below is filled from assets/js/content.js -->
+  <header data-mount="nav"></header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container" data-mount="hero"></div>
+    </section>
+
+    <section class="container" data-mount="stats" aria-label="At a glance"></section>
+
+    <section class="section" id="about">
+      <div class="container" data-mount="about"></div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container" data-mount="work"></div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container" data-mount="experience"></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container" data-mount="contact"></div>
+    </section>
+  </main>
+
+  <footer data-mount="footer"></footer>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body>
+</html>
