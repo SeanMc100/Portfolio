@@ -215,8 +215,8 @@
   /* Shared element for the cross-page view transition: the app icon. */
   function iconTransitions() {
     const name = (id) => `icon-${String(id).replace(/[^a-z0-9-]/gi, "")}`;
-    $$(".card[data-id]").forEach((card) => {
-      const icon = $(".card__body .app-icon", card);
+    $$(".spread[data-id]").forEach((card) => {
+      const icon = $(".spread__text .app-icon", card);
       if (icon) icon.style.viewTransitionName = name(card.dataset.id);
     });
     const id = new URLSearchParams(location.search).get("id");
@@ -233,12 +233,8 @@
 
   if (reduced) return;
 
-  $$(".stat__value, .p-highlight b").forEach(countUp);
-  stage($(".showcase"), $(".hero"));
+  $$(".p-highlight b").forEach(countUp);
   stage($(".p-hero .fan:not(.fan--flat)"), $(".p-hero"));
-  timeline();
-  cards();
-  contact();
   progressBar();
 
   window.addEventListener("scroll", request, { passive: true });

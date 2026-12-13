@@ -14,7 +14,18 @@ window.SITE = {
     initials: "SM",
     location: "Farmington Hills, MI",
     email: "seanmcdonnell2000@gmail.com",
-    heroProjects: ["if-then", "aristo", "dailyrunner"], // phones in the hero, centre first
+    // The icon wall in the hero: real app icons, in this order
+    shelf: [
+      "assets/img/if-then/icon.png", "assets/img/aristo/icon.png", "assets/img/pause/icon.png",
+      "assets/img/planner/icon.png", "assets/img/locus/icon.png", "assets/img/dailyrunner/icon.png",
+      "assets/img/circadia/icon.png", "assets/img/cogent/icon.png", "assets/img/scriptcam/icon.png",
+      "assets/img/justwriting/icon.png", "assets/img/shelf/feed.png", "assets/img/shelf/dopamine.png",
+      "assets/img/shelf/worthit.png", "assets/img/shelf/sleepsync.png", "assets/img/shelf/illum.png",
+      "assets/img/shelf/food.png", "assets/img/shelf/meetups.png", "assets/img/day1/icon.png",
+    ],
+    shelfNote: { value: "20+", label: "apps built. These are 18 of them." },
+    // Shown in the strip under the hero, after the live apps
+    credentials: ["Apple Developer Academy", "MBA, Finance · Wayne State"],
     badge: "Apple Developer Academy", // small pill in the hero card
     resumeUrl: "assets/McDonnell_Sean_Resume.pdf",
     availability: "Open to iOS, Product Design & PM roles",
@@ -23,7 +34,7 @@ window.SITE = {
     roles: ["iOS Developer", "Product Designer", "Project Manager"], // hero title line, under your name
 
     intro:
-      "I'm an iOS developer and product designer at the Apple Developer Academy. Two of my apps are live on the App Store, and I own each one end to end: the research, the interface, the Swift, and the release. I also have a finance MBA, so I can make the business case too.",
+      "iOS developer and product designer at the Apple Developer Academy. I own every app end to end: the research, the interface, the Swift and the release. I also have a finance MBA, so I can make the business case too.",
 
     socials: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sean07" },
@@ -52,16 +63,16 @@ window.SITE = {
       lede: "Smaller apps, experiments and one team hackathon. Some have their own page.",
     },
     about: {
-      title: "How I work",
+      title: "Every app starts with written rules.",
       lede:
-        "Every app starts with a short list of written rules, each one backed by research, and the app has to follow them. A few that show up again and again:",
+        "Before I design a screen, I write down what the app must never do, and the research behind each rule. These four show up again and again.",
     },
     experience: {
-      title: "Experience",
-      lede: "Before I wrote Swift, I modeled cash flows at Rocket Mortgage and advised graduate students on their careers.",
+      title: "From finance to Swift.",
+      lede: "I modeled cash flows at Rocket Mortgage and advised graduate students on their careers. Now I build apps, and I still think about who pays for them and why.",
     },
     contact: {
-      title: "Let's talk.",
+      title: "Looking for iOS, product design and PM roles.",
       lede:
         "I'm looking for iOS development, product design and project management roles, and for programs where I can keep shipping. Email is the fastest way to reach me.",
     },
@@ -80,7 +91,7 @@ window.SITE = {
      Compact grid under Selected work. Projects with tier: "more" are listed
      first (they link to their case study); these extras have no page.     */
   more: [
-    { name: "Cogent", icon: "assets/img/cogent/icon.png", line: "Short daily lessons in reasoning and disagreeing well. 54 lessons, 310 exercises." },
+    { name: "Cogent", icon: "assets/img/cogent/icon.png", line: "54 lessons in reasoning and disagreeing well." },
     { name: "ScriptCam", icon: "assets/img/scriptcam/icon.png", line: "A teleprompter that follows your voice while you record." },
     { name: "Just Writing", icon: "assets/img/justwriting/icon.png", line: "A plain writing app for iPhone and Mac from one codebase, synced with iCloud." },
     { name: "Day 1 Detroit", icon: "assets/img/day1/icon.png", line: "A four-person hackathon build in Expo." },
@@ -133,6 +144,7 @@ window.SITE = {
       icon: "assets/img/if-then/icon.png",
       featured: false,
       links: { appStore: "https://apps.apple.com/us/app/if-then-habits-adhd-plan/id6784014541", caseStudy: null, github: null },
+      shows: "Shipping end to end: subscriptions, App Store review and two updates in the first two weeks.",
       // The eight wellness areas, used by the mock screens below
       areas: [
         { id: "physical", name: "Physical", color: "#4E8A2E" },
@@ -252,6 +264,7 @@ window.SITE = {
       mockTheme: { bg: "#4E101C", ink: "#F5E3E6" }, // the app's burgundy ground with its soft-white ink
       featured: false,
       links: { appStore: "https://apps.apple.com/us/app/aristo-ideas-that-argue-back/id6809473169", caseStudy: null, github: null },
+      shows: "Native SwiftUI and a product with a clear voice. On-device AI asks questions but never writes for you.",
       devices: [
         {
           type: "phone",
@@ -349,6 +362,7 @@ window.SITE = {
       icon: "assets/img/pause/icon.png",
       featured: false,
       links: { appStore: null, caseStudy: null, github: null },
+      shows: "Apple's hardest frameworks: two shield extensions, an activity monitor and one Safari extension on two platforms.",
       // TODO: a 30-second screen recording of the shield and the Safari pause would prove more than mock screens
       devices: [{ type: "phone", screens: [null, null, null], captions: ["Soft pause", "Progress", "Your setup"] }],
       highlights: [
@@ -401,6 +415,7 @@ window.SITE = {
       icon: "assets/img/planner/icon.png",
       featured: false,
       links: { appStore: null, caseStudy: null, github: null },
+      shows: "One codebase on five Apple surfaces, and the call to split it out of my journaling app.",
       devices: [{ type: "phone", screens: [null, null, null], captions: ["Morning plan", "Today", "Evening review"] }],
       highlights: [
         { value: "5", label: "Surfaces from one codebase: iPhone, Mac, Watch, widgets and the share sheet" },

@@ -37,8 +37,14 @@
   --stand: #d1d1d6;
 
   /* Typography */
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  /* Body is Charter, headings and UI are Futura (Jost where Futura is missing),
+     the same pairing as the Feed app. --font-ui is for buttons, labels and nav. */
+  --font: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --font-display: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
+  --font-ui: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
+  --font-sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --black: #0e0e0f;
+  --ruby: #9b1b30;
   --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 

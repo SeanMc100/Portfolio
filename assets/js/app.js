@@ -5,7 +5,7 @@
    ========================================================================== */
 
 (function () {
-  const { person, stats, sections, disciplines, experience, principles = [], more = [] } = window.SITE;
+  const { person, sections, experience, principles = [], more = [] } = window.SITE;
   const projects = window.SITE.projects.filter((p) => !p.hidden);
   const page = document.body.dataset.page;
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -22,22 +22,11 @@
 
   /* ------------------------------------------------------------ Home */
   function renderHome() {
-    mount("hero", C.hero(person, projects));
-    mount("stats", C.stats(stats));
-
-    mount(
-      "about",
-      C.sectionHead(sections.about) +
-        `<div class="principles">${principles.map(C.principle).join("")}</div>
-         <div class="disciplines">${disciplines.map(C.discipline).join("")}</div>`
-    );
+    mount("hero", C.hero(person));
+    mount("proof", C.proof(person, projects));
 
     const selected = projects.filter((p) => p.tier !== "more");
-    mount(
-      "work",
-      `<div class="work-head">${C.sectionHead(sections.work)}</div>
-       <div class="work-grid">${selected.map(C.card).join("")}</div>`
-    );
+    mount("work", C.sectionHead(sections.work) + `<div class="spreads">${selected.map(C.spread).join("")}</div>`);
 
     mount(
       "more",
@@ -45,13 +34,14 @@
         `<div class="more-grid">${[...projects.filter((p) => p.tier === "more"), ...more].map(C.moreTile).join("")}</div>`
     );
 
+    mount("about", C.sectionHead(sections.about) + `<div class="rules">${principles.map(C.principle).join("")}</div>`);
+
     mount(
       "experience",
-      C.sectionHead(sections.experience) + `<div class="timeline">${experience.map(C.timelineItem).join("")}</div>`
+      `<div class="about">${C.sectionHead(sections.experience)}<div class="tls">${experience.map(C.timelineItem).join("")}</div></div>`
     );
 
     mount("contact", C.contact(sections.contact, person));
-    wireFilters();
   }
 
   /* --------------------------------------------------------- Project */

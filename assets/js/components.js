@@ -444,90 +444,72 @@
       const href = (hash) => (page === "home" ? hash : `index.html${hash}`);
       return `<nav class="nav" aria-label="Primary">
         <div class="container nav__inner">
-          <a class="brand" href="${page === "home" ? "#top" : "index.html"}">
-            <span class="brand__mark">${esc(person.initials)}</span><span>${esc(person.name)}</span>
-          </a>
+          <a class="brand" href="${page === "home" ? "#top" : "index.html"}">${esc(person.name)}</a>
           <div class="nav__links">
             <a href="${href("#work")}">Work</a>
             <a href="${href("#about")}">How I work</a>
-            <a href="${href("#experience")}">Experience</a>
-            <a href="${href("#contact")}">Contact</a>
+            <a href="${href("#experience")}">About</a>
           </div>
-          <div class="nav__actions">
-            <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">${icon.moon}${icon.sun}</button>
-            <a class="btn btn--primary btn--sm" href="${esc(person.resumeUrl)}">Résumé</a>
-          </div>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">${icon.moon}${icon.sun}</button>
+          <a class="nav__cv" href="${esc(person.resumeUrl)}">Résumé</a>
         </div>
       </nav>`;
     },
 
-    /* Hero showcase: three phone screens fanned out. Uses person.heroProjects
-       (ids, centre first) or falls back to the first three projects with a phone. */
-    showcase(person, projects) {
-      const withPhone = (p) => p.devices.find((d) => d.type === "phone");
-      const picks = (person.heroProjects?.length
-        ? person.heroProjects.map((id) => projects.find((p) => p.id === id)).filter(Boolean)
-        : projects
-      ).filter(withPhone).slice(0, 3);
-      if (!picks.length) return "";
-      const [center, left = center, right = center] = picks;
-      const frame = (p, cls) => device("phone", p, withPhone(p).screens[0], 0, cls);
-      return `<div class="showcase" style="--c1:${esc(left.accent)};--c2:${esc(center.accent)};--c3:${esc(right.accent)}">
-        ${picks.length > 1 ? frame(left, "is-left") : ""}
-        ${frame(center, "is-center")}
-        ${picks.length > 2 ? frame(right, "is-right") : ""}
-        <div class="hero-caption">
-          <div><span>Based in</span><strong>${esc(person.location)}</strong></div>
-          ${person.badge ? `<span class="pill">${esc(person.badge)}</span>` : ""}
+    /* Black hero: the positioning line, then a wall of real app icons. */
+    hero(person) {
+      return `<h1 class="h-display hero__line">${esc(person.headline)}</h1>
+        <p class="hero__intro reveal" style="--delay:400ms">${esc(person.intro)}</p>
+        <div class="hero__actions reveal" style="--delay:500ms">
+          <a class="btn btn--ruby" href="#work">See the work</a>
+          <a class="btn btn--line" href="mailto:${esc(person.email)}">Email me</a>
         </div>
-      </div>`;
+        <div class="shelf reveal" style="--delay:600ms">
+          <p><b>${esc(person.shelfNote.value)}</b>${esc(person.shelfNote.label)}</p>
+          <div class="shelf__icons">${person.shelf.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>
+        </div>`;
     },
 
-    hero(person, projects) {
-      return `<div class="hero__grid">
-        <div class="hero__copy">
-          <p class="hero__who reveal">${esc(person.name)} · ${esc(person.roles.slice(0, 2).join(" and "))}</p>
-          <h1 class="h-display hero__line">${esc(person.headline)}</h1>
-          <p class="hero__intro reveal" style="--delay:520ms">${esc(person.intro)}</p>
-          <div class="hero__actions reveal" style="--delay:620ms">
-            <a class="btn btn--primary" href="#work">See the work</a>
-            <a class="btn btn--secondary" href="mailto:${esc(person.email)}">Email me</a>
-            <a class="btn btn--ghost" href="${esc(person.resumeUrl)}">${icon.download} Résumé</a>
-          </div>
-        </div>
-        <div class="hero__media">${C.showcase(person, projects)}</div>
-      </div>`;
-    },
-
-    stats(stats) {
-      return `<div class="stats reveal">${stats
-        .map((s) => `<div class="stat"><span class="stat__value">${esc(s.value)}</span><span class="stat__label">${esc(s.label)}</span></div>`)
-        .join("")}</div>`;
+    /* Strip under the hero: the live apps, then credentials. */
+    proof(person, projects) {
+      const live = projects.filter((p) => p.status === "live");
+      return `<div class="proof">${live
+        .map((p) => `<a href="${esc(p.links?.appStore || projectUrl(p))}" target="_blank" rel="noopener">${appIcon(p)}<b>${esc(p.name)}</b><span class="proof__live">Live on the App Store</span></a>`)
+        .join("")}${person.credentials.map((c) => `<span>${esc(c)}</span>`).join("")}</div>`;
     },
 
     sectionHead(s, extra = "") {
       return `<div class="section-head reveal">
-        ${s.eyebrow ? `<span class="eyebrow">${esc(s.eyebrow)}</span>` : ""}
         <h2 class="h-section">${esc(s.title)}</h2>
         ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}
         ${extra}
       </div>`;
     },
 
-    discipline(d, i) {
-      return `<article class="discipline reveal" style="--delay:${i * 80}ms">
-        <span class="discipline__icon">${icon[d.icon] || icon.code}</span>
-        <h3>${esc(d.title)}</h3>
-        <p>${esc(d.body)}</p>
-        <div class="discipline__skills">${d.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+    /* Featured app: an editorial spread. Text on one side, the app's big icon
+       on a field of its own color on the other. Alternates sides in CSS. */
+    spread(p) {
+      const field = p.mockTheme?.bg || p.accent;
+      return `<article class="spread reveal" data-id="${esc(p.id)}" style="--tint:${esc(p.accent)}">
+        <div class="spread__text">
+          ${appIcon(p, "app-icon--lg")}
+          <h3>${esc(p.name)}</h3>
+          <p class="spread__line">${esc(p.tagline)}</p>
+          <div class="spread__meta">${statusPill(p)}<span>${esc(p.platform.join(", "))} · ${esc(p.stack.slice(0, 2).join(", "))}</span></div>
+          ${p.shows ? `<p class="spread__shows"><b>What it shows</b>${esc(p.shows)}</p>` : ""}
+          <a class="spread__link" href="${projectUrl(p)}">Read the case study</a>
+        </div>
+        <a class="spread__field" href="${projectUrl(p)}" style="background:${esc(field)}" aria-label="${esc(p.name)} case study">
+          <img src="${esc(p.icon)}" alt="">
+        </a>
       </article>`;
     },
 
-    principle(r, i) {
-      return `<article class="principle reveal" style="--delay:${i * 60}ms">
+    principle(r) {
+      return `<article class="rule reveal">
         <h3>${esc(r.title)}</h3>
         <p>${esc(r.body)}</p>
-        <span class="principle__from">${esc(r.from)}</span>
+        <small>${esc(r.from)}</small>
       </article>`;
     },
 
@@ -563,34 +545,23 @@
       </article>`;
     },
 
-    timelineItem(e, i) {
-      return `<article class="tl-item reveal" style="--delay:${i * 60}ms">
-        <span class="tl-item__when">${esc(e.when)}</span>
-        <div>
-          <h3>${esc(e.title)}</h3>
-          <div class="tl-item__org">${esc(e.org)}</div>
-          ${e.body ? `<p class="tl-item__body">${esc(e.body)}</p>` : ""}
-          ${e.tags?.length ? `<div class="tl-item__tags">${e.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
-        </div>
-        <span class="pill tl-item__type">${e.type === "education" ? "Education" : "Work"}</span>
-      </article>`;
+    timelineItem(e) {
+      return `<div class="tl reveal"><span class="tl__when">${esc(e.when)}</span><div><b>${esc(e.title)}</b><span>${esc(e.org)}</span></div></div>`;
     },
 
     contact(s, person) {
-      return `<div class="contact reveal">
-        <h2 class="h-section">${esc(s.title)}</h2>
+      return `<h2 class="h-section">${esc(s.title)}</h2>
         <p class="lede">${esc(s.lede)}</p>
-        <a class="contact__email" href="mailto:${esc(person.email)}">${esc(person.email)}</a>
-        <div class="hero__actions" style="justify-content:center">
-          <a class="btn btn--primary" href="mailto:${esc(person.email)}">${icon.mail} Email me</a>
-          <a class="btn btn--secondary" href="${esc(person.resumeUrl)}">${icon.download} Résumé</a>
-        </div>
-      </div>`;
+        <a class="contact__mail" href="mailto:${esc(person.email)}">${esc(person.email)}</a>
+        <div class="hero__actions">
+          <a class="btn btn--ruby" href="${esc(person.resumeUrl)}">${icon.download} Download résumé</a>
+          ${person.socials.filter((x) => x.url && x.url !== "#").map((x) => `<a class="btn btn--line" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}
+        </div>`;
     },
 
     footer(person) {
       return `<div class="footer"><div class="container footer__inner">
-        <span>© ${new Date().getFullYear()} ${esc(person.name)}. Designed and built by hand.</span>
+        <span>${esc(person.name)} · ${esc(person.location)}</span>
         <div class="footer__links">${person.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>
       </div></div>`;
     },
