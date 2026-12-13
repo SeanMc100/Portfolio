@@ -38,8 +38,8 @@ window.SITE = {
 
     socials: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sean07" },
-      { label: "GitHub", url: "#" }, // PLACEHOLDER
-      { label: "App Store", url: "#" }, // PLACEHOLDER — developer page
+      { label: "GitHub", url: "https://github.com/SeanMc100" },
+      { label: "App Store", url: "https://apps.apple.com/us/developer/sean-alexander-mcdonnell/id6784014543" },
     ],
   },
 
@@ -91,6 +91,7 @@ window.SITE = {
      Compact grid under Selected work. Projects with tier: "more" are listed
      first (they link to their case study); these extras have no page.     */
   more: [
+    { name: "Detroit Fresh", icon: "assets/img/detroitfresh/icon.png", line: "Teaches Detroit residents to make food last longer by freezing and canning. An Academy team app, now on TestFlight." },
     { name: "Cogent", icon: "assets/img/cogent/icon.png", line: "54 lessons in reasoning and disagreeing well." },
     { name: "ScriptCam", icon: "assets/img/scriptcam/icon.png", line: "A teleprompter that follows your voice while you record." },
     { name: "Just Writing", icon: "assets/img/justwriting/icon.png", line: "A plain writing app for iPhone and Mac from one codebase, synced with iCloud." },
@@ -556,7 +557,6 @@ window.SITE = {
           points: [
             "Journal entries sync through iCloud, and skills work stays on the device",
             "Optional AI runs on Apple's on-device model, with guardrails",
-            "I cut an AI coach after 29 test cases showed it gave harmful advice",
             "UI tests cover every flow",
             "A PIN-locked demo mode never touches real entries",
           ],
@@ -846,9 +846,9 @@ window.SITE = {
   experience: [
     {
       type: "education",
-      when: "2026 — Present", // PLACEHOLDER — confirm start date
+      when: "Aug 2026 — Present",
       title: "Apple Developer Academy",
-      org: "Detroit, MI", // PLACEHOLDER — confirm location
+      org: "Detroit, MI",
       body: "An intensive program in Swift, design, and product thinking. I ship apps in small cross-functional teams.",
       tags: ["Swift", "SwiftUI", "Design", "Teamwork"],
     },
