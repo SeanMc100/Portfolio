@@ -27,6 +27,7 @@
     live: "Live on App Store",
     beta: "In beta",
     dev: "In development",
+    prototype: "Prototype",
     concept: "Concept",
   };
   // Windows / non-store apps read better as "Released"
@@ -54,10 +55,9 @@
       const status = '<div class="ph__status" style="margin:-0.6em -1.3em 0"><span>9:41</span><i></i></div>';
       const tabbar = '<div class="ph__tabbar"><span></span><span></span><span></span><span></span></div>';
       const bodies = [
-        `<div class="ph__title">${esc(p.name)}</div><div class="ph__sub">Today</div>
-         <div class="ph__hero"><span>This week</span><b>72%</b></div>${rows(3)}`,
+        `<div class="ph__title">${esc(p.name)}</div><div class="ph__sub">Today</div>${rows(4)}`,
         `<div class="ph__title">Overview</div>
-         <div class="ph__grid">${["12", "4", "28", "9"].map((n) => `<div class="ph__tile"><span class="ph__dot"></span><b>${n}</b></div>`).join("")}</div>${rows(1)}`,
+         <div class="ph__grid">${[1, 2, 3, 4].map(() => `<div class="ph__tile"><span class="ph__dot"></span></div>`).join("")}</div>${rows(1)}`,
         `<div class="ph__title">Trends</div><div class="ph__sub">Last 7 days</div>
          ${bars([40, 65, 50, 80, 95, 60, 70])}${rows(2)}`,
       ];
@@ -448,8 +448,8 @@
             <span class="brand__mark">${esc(person.initials)}</span><span>${esc(person.name)}</span>
           </a>
           <div class="nav__links">
-            <a href="${href("#about")}">About</a>
             <a href="${href("#work")}">Work</a>
+            <a href="${href("#about")}">How I work</a>
             <a href="${href("#experience")}">Experience</a>
             <a href="${href("#contact")}">Contact</a>
           </div>
@@ -486,15 +486,13 @@
     hero(person, projects) {
       return `<div class="hero__grid">
         <div class="hero__copy">
-          <span class="pill reveal"><span class="status-dot"></span>${esc(person.availability)}</span>
-          <div class="hero__name">
-            <h1 class="h-display">${esc(person.name)}</h1>
-            <ul class="role-list">${person.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-          </div>
+          <p class="hero__who reveal">${esc(person.name)} · ${esc(person.roles.slice(0, 2).join(" and "))}</p>
+          <h1 class="h-display hero__line">${esc(person.headline)}</h1>
           <p class="hero__intro reveal" style="--delay:520ms">${esc(person.intro)}</p>
           <div class="hero__actions reveal" style="--delay:620ms">
-            <a class="btn btn--primary" href="#work">View my work ${icon.arrow}</a>
-            <a class="btn btn--secondary" href="${esc(person.resumeUrl)}">${icon.download} Download résumé</a>
+            <a class="btn btn--primary" href="#work">See the work</a>
+            <a class="btn btn--secondary" href="mailto:${esc(person.email)}">Email me</a>
+            <a class="btn btn--ghost" href="${esc(person.resumeUrl)}">${icon.download} Résumé</a>
           </div>
         </div>
         <div class="hero__media">${C.showcase(person, projects)}</div>
@@ -523,6 +521,23 @@
         <p>${esc(d.body)}</p>
         <div class="discipline__skills">${d.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       </article>`;
+    },
+
+    principle(r, i) {
+      return `<article class="principle reveal" style="--delay:${i * 60}ms">
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.body)}</p>
+        <span class="principle__from">${esc(r.from)}</span>
+      </article>`;
+    },
+
+    /* Compact tile for "More I've built". p is a project (links to its page) or a SITE.more entry. */
+    moreTile(p) {
+      const inner = `${p.id ? appIcon(p) : `<span class="app-icon"><img src="${esc(p.icon)}" alt=""></span>`}
+        <div><h3>${esc(p.name)}</h3><p>${esc(p.line || p.tagline)}</p></div>`;
+      return p.id
+        ? `<a class="more-tile reveal" href="${projectUrl(p)}">${inner}</a>`
+        : `<div class="more-tile reveal">${inner}</div>`;
     },
 
     filters(platforms) {
@@ -563,7 +578,6 @@
 
     contact(s, person) {
       return `<div class="contact reveal">
-        <span class="eyebrow">${esc(s.eyebrow)}</span>
         <h2 class="h-section">${esc(s.title)}</h2>
         <p class="lede">${esc(s.lede)}</p>
         <a class="contact__email" href="mailto:${esc(person.email)}">${esc(person.email)}</a>

@@ -38,9 +38,13 @@ Clean and intentional, in the spirit of Apple, Bevel and Linear. The default the
 - The résumé PDF is at `assets/McDonnell_Sean_Resume.pdf` and is linked from the site. It includes his phone number.
 
 ## Status / next session
-- **Next:** work through "Products to feature" below. All 7 are already stubbed in `content.js` (name, id, platform, accent), with `// TODO` on every field still to fill. The old placeholder apps are gone. Hero phones are `if-then`, `aristo` and `locus` for now. If/Then, Aristo, Locus, DailyRunner and Circadia are filled in (all as mock screens). The two desktop apps are next.
+- **Dec 13, 2026 redesign (branch `claude/project-thread-sz5cvn`):** follows the strategy at https://claude.ai/artifact/Cx2Xm79G9ehVnxDzKC26JD. Audience is job and program search first.
+  - Palette is black, white and ruby (`--accent #9b1b30`, dark `#f27a8b`), from Sean's Feed app. Apply the anti-slop-design skill to all design work: no glows, blur, gradients or hover lifts (all removed), no eyebrow labels.
+  - Home order: hero (positioning line in `person.headline`), stats, Selected work (If/Then, Aristo, Pause, Planner), More I've built (`tier: "more"` projects plus `SITE.more`), How I work (`SITE.principles` + disciplines), experience, contact.
+  - Pause (status `prototype`, not on TestFlight) and Planner (`dev`) use generic placeholder screens. Next: real screenshots, or a 30-second screen recording for Pause.
+  - Don't show download counts (both live apps are under 50). Hosting plan: GitHub Pages (seanmc100.github.io), no domain yet. All repos may go public after a secrets check; `links.github` still null everywhere.
 - Still placeholders: the GitHub and App Store developer links in `person.socials`, and the Academy entry's dates and location.
-- **Preview:** sandboxed Python can't read `~/Downloads`. The `.claude/launch.json` server therefore serves a mirror in the session scratchpad, which must be rsynced after each edit. Opening `index.html` directly in a browser also works. Each session's mirror path differs, so add or update a launch config pointing at your own scratchpad. This session used `portfolio-runner` (port 4350).
+- **Preview:** sandboxed Python can't read `~/Downloads`. Rsync the site to a scratchpad mirror and serve it there (`python3 -m http.server 4350`), or open `index.html` directly.
 
 ## Products to feature (running todo)
 Seven products in total: five mobile and two desktop. Each one already has a card on the page under "Apps I've designed and shipped". Fill in each box, then add the images and update its entry in `content.js`.

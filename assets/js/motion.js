@@ -234,17 +234,12 @@
   if (reduced) return;
 
   $$(".stat__value, .p-highlight b").forEach(countUp);
-  $$(".section-head .h-section, .contact .h-section").forEach(illuminate);
   stage($(".showcase"), $(".hero"));
   stage($(".p-hero .fan:not(.fan--flat)"), $(".p-hero"));
   timeline();
   cards();
   contact();
   progressBar();
-  if (finePointer) {
-    spotlight();
-    magnetic();
-  }
 
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);

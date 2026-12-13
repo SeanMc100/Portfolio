@@ -5,7 +5,7 @@
    ========================================================================== */
 
 (function () {
-  const { person, stats, sections, disciplines, experience } = window.SITE;
+  const { person, stats, sections, disciplines, experience, principles = [], more = [] } = window.SITE;
   const projects = window.SITE.projects.filter((p) => !p.hidden);
   const page = document.body.dataset.page;
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -28,14 +28,21 @@
     mount(
       "about",
       C.sectionHead(sections.about) +
-        `<div class="disciplines">${disciplines.map(C.discipline).join("")}</div>`
+        `<div class="principles">${principles.map(C.principle).join("")}</div>
+         <div class="disciplines">${disciplines.map(C.discipline).join("")}</div>`
     );
 
-    const platforms = [...new Set(projects.flatMap((p) => p.platform))];
+    const selected = projects.filter((p) => p.tier !== "more");
     mount(
       "work",
-      `<div class="work-head">${C.sectionHead(sections.work)}${platforms.length > 1 ? C.filters(platforms) : ""}</div>
-       <div class="work-grid">${projects.map(C.card).join("")}</div>`
+      `<div class="work-head">${C.sectionHead(sections.work)}</div>
+       <div class="work-grid">${selected.map(C.card).join("")}</div>`
+    );
+
+    mount(
+      "more",
+      C.sectionHead(sections.more) +
+        `<div class="more-grid">${[...projects.filter((p) => p.tier === "more"), ...more].map(C.moreTile).join("")}</div>`
     );
 
     mount(

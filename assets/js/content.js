@@ -14,14 +14,16 @@ window.SITE = {
     initials: "SM",
     location: "Farmington Hills, MI",
     email: "seanmcdonnell2000@gmail.com",
-    heroProjects: ["if-then", "aristo", "locus"], // phones in the hero, centre first
+    heroProjects: ["if-then", "aristo", "dailyrunner"], // phones in the hero, centre first
     badge: "Apple Developer Academy", // small pill in the hero card
     resumeUrl: "assets/McDonnell_Sean_Resume.pdf",
     availability: "Open to iOS, Product Design & PM roles",
+    // The hero headline: what you make, not just your range
+    headline: "I design and build iPhone apps that help people change habits, without the guilt.",
     roles: ["iOS Developer", "Product Designer", "Project Manager"], // hero title line, under your name
 
     intro:
-      "Finance MBA from Wayne State, now building at the Apple Developer Academy. I take products from a sketch to the App Store, owning the code, the interface, and the business case behind them.",
+      "I'm an iOS developer and product designer at the Apple Developer Academy. Two of my apps are live on the App Store, and I own each one end to end: the research, the interface, the Swift, and the release. I also have a finance MBA, so I can make the business case too.",
 
     socials: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sean07" },
@@ -33,36 +35,56 @@ window.SITE = {
   /* ----------------------------------------------------------------- Stats
      Shown directly under the hero. Keep to 4 for the cleanest grid.      */
   stats: [
-    { value: "5", label: "iOS apps built" },
+    { value: "20+", label: "Apps built" },
     { value: "2", label: "Live on the App Store" },
+    { value: "4", label: "Apple platforms: iPhone, iPad, Mac, Watch" },
     { value: "MBA", label: "Finance · Wayne State" },
-    { value: "3.85", label: "Graduate GPA" },
   ],
 
   /* ------------------------------------------------------- Section headers */
   sections: {
-    about: {
-      eyebrow: "About",
-      title: "One person across the whole product.",
-      lede:
-        "Before I wrote Swift, I modeled cash flows at Rocket Mortgage and advised graduate students on their careers. Today I write the code, design the interface, and run the plan, so decisions hold up from the spec through to the shipped build.",
-    },
     work: {
-      eyebrow: "Selected work",
-      title: "Apps I've designed and shipped.",
-      lede: "Mostly iOS, with a couple of Windows tools I built along the way.",
+      title: "Selected work",
+      lede: "Four apps, each picked to show something different: two live on the App Store, and two that show the hardest engineering and product thinking I've done.",
+    },
+    more: {
+      title: "More I've built",
+      lede: "Smaller apps, experiments and one team hackathon. Some have their own page.",
+    },
+    about: {
+      title: "How I work",
+      lede:
+        "Every app starts with a short list of written rules, each one backed by research, and the app has to follow them. A few that show up again and again:",
     },
     experience: {
-      eyebrow: "Experience",
-      title: "Where I've been building.",
+      title: "Experience",
+      lede: "Before I wrote Swift, I modeled cash flows at Rocket Mortgage and advised graduate students on their careers.",
     },
     contact: {
-      eyebrow: "Contact",
-      title: "Let's build something worth shipping.",
+      title: "Let's talk.",
       lede:
-        "I'm looking for roles in iOS development, product design, or project management. The quickest way to reach me is email.",
+        "I'm looking for iOS development, product design and project management roles, and for programs where I can keep shipping. Email is the fastest way to reach me.",
     },
   },
+
+  /* ------------------------------------------------------------- Principles
+     Real rules from the apps' own design docs. Shown under "How I work". */
+  principles: [
+    { title: "No guilt mechanics", body: "No streaks, scores or overdue counts. If a pattern shows up, the app gives it to you as a count you can plan around.", from: "Planner, If/Then" },
+    { title: "Target the cue, not the whole app", body: "Block one feed at 11pm, not all social media all day. The narrowest useful scope wins.", from: "Pause" },
+    { title: "The user does the thinking", body: "AI can sort, find and ask questions. It never writes your plan or your reflection for you.", from: "Planner, Aristo" },
+    { title: "Score it before shipping it", body: "Every idea gets a written ship-or-shelf evaluation of the problem, the market and the reach before I spend anything marketing it.", from: "Every app" },
+  ],
+
+  /* --------------------------------------------------------- More I've built
+     Compact grid under Selected work. Projects with tier: "more" are listed
+     first (they link to their case study); these extras have no page.     */
+  more: [
+    { name: "Cogent", icon: "assets/img/cogent/icon.png", line: "Short daily lessons in reasoning and disagreeing well. 54 lessons, 310 exercises." },
+    { name: "ScriptCam", icon: "assets/img/scriptcam/icon.png", line: "A teleprompter that follows your voice while you record." },
+    { name: "Just Writing", icon: "assets/img/justwriting/icon.png", line: "A plain writing app for iPhone and Mac from one codebase, synced with iCloud." },
+    { name: "Day 1 Detroit", icon: "assets/img/day1/icon.png", line: "A four-person hackathon build in Expo." },
+  ],
 
   /* ------------------------------------------------------------ Disciplines
      The three hats. Shown as cards in the About section.                 */
@@ -109,7 +131,7 @@ window.SITE = {
       stack: ["React Native", "Expo", "EAS", "AsyncStorage", "iCloud"],
       accent: "#157847", // the app's check-mark green (was raspberry #C42B52)
       icon: "assets/img/if-then/icon.png",
-      featured: true,
+      featured: false,
       links: { appStore: "https://apps.apple.com/us/app/if-then-habits-adhd-plan/id6784014541", caseStudy: null, github: null },
       // The eight wellness areas, used by the mock screens below
       areas: [
@@ -315,7 +337,110 @@ window.SITE = {
       ],
     },
     {
+      id: "pause",
+      name: "Pause",
+      tagline: "A social media blocker built on why blockers fail. It turns an automatic open into a choice, and never shames you for continuing.",
+      platform: ["iOS", "macOS"],
+      status: "prototype",
+      year: "2026",
+      role: "Solo: research, design, development",
+      stack: ["Swift", "SwiftUI", "Family Controls", "DeviceActivity", "ManagedSettings", "Safari Web Extension", "XcodeGen"],
+      accent: "#4C7A55", // the sprout green of the app icon
+      icon: "assets/img/pause/icon.png",
+      featured: false,
+      links: { appStore: null, caseStudy: null, github: null },
+      // TODO: a 30-second screen recording of the shield and the Safari pause would prove more than mock screens
+      devices: [{ type: "phone", screens: [null, null, null], captions: ["Soft pause", "Progress", "Your setup"] }],
+      highlights: [
+        { value: "8", label: "Targets, including two shield extensions, an activity monitor, a widget and a Mac menu bar app" },
+        { value: "4", label: "Design rules every screen has to pass, taken from research on why blockers fail" },
+        { value: "0", label: "Network calls. Every event stays in an on-device log" },
+      ],
+      sections: [
+        {
+          title: "Problem",
+          lede: "Screen-time blockers fail in predictable ways.",
+          points: [
+            "They treat people as if they can't be trusted, so people resent them",
+            "They block whole apps for whole days, so people turn them off",
+            "They take something away and leave nothing in its place",
+          ],
+        },
+        {
+          title: "Approach",
+          lede: "A soft pause aimed at one cue at a time.",
+          points: [
+            "Every block offers both Leave and Continue anyway, with no shame either way",
+            "Interventions target a specific cue: a site, a time, a state",
+            "Each pause offers one tiny alternative that fits the cue",
+            "Progress is counted in free days, never streaks",
+          ],
+        },
+        {
+          title: "Under the hood",
+          lede: "Apple's Screen Time APIs, which only run on a real device.",
+          points: [
+            "Shield configuration and action extensions draw and handle the soft block",
+            "A DeviceActivity monitor re-shields when the grace window ends",
+            "One Safari Web Extension runs on both iPhone and a Mac menu bar app",
+            "Status: working prototype on my own phone, not yet on TestFlight",
+          ],
+        },
+      ],
+    },
+    {
+      id: "planner",
+      name: "Planner",
+      tagline: "Decide once, then live the day. A morning plan and an evening review, built to keep you out of the app.",
+      platform: ["iOS", "macOS", "watchOS"],
+      status: "dev",
+      year: "2026",
+      role: "Solo: design, development",
+      stack: ["Swift", "SwiftUI", "SwiftData", "CloudKit", "WidgetKit", "XcodeGen"],
+      accent: "#1F6FEB", // the blue of the app icon
+      icon: "assets/img/planner/icon.png",
+      featured: false,
+      links: { appStore: null, caseStudy: null, github: null },
+      devices: [{ type: "phone", screens: [null, null, null], captions: ["Morning plan", "Today", "Evening review"] }],
+      highlights: [
+        { value: "5", label: "Surfaces from one codebase: iPhone, Mac, Watch, widgets and the share sheet" },
+        { value: "1", label: "Shared core package, tested on the Mac with swift test" },
+        { value: "0", label: "Streaks, scores or overdue counts" },
+      ],
+      sections: [
+        {
+          title: "Problem",
+          lede: "Planning apps reward time spent in the app.",
+          points: [
+            "Feeds, badges and streaks pull you back in all day",
+            "Missed tasks pile up as red counts and guilt",
+            "Vague plans like \"work on project\" don't survive the day",
+          ],
+        },
+        {
+          title: "Approach",
+          lede: "Plan once in the morning, review once at night.",
+          points: [
+            "One line per item, with the time written inside it",
+            "Nudge once, then respect the answer",
+            "Alarms for what matters, quiet for everything else",
+            "AI can parse and sort, but never writes the plan",
+          ],
+        },
+        {
+          title: "Scope decision",
+          lede: "Planner started inside my journaling app, Locus.",
+          points: [
+            "The planning features outgrew the journal, so I split them into their own app",
+            "An AI coach in Locus did more harm than good, so I cut it",
+            "Every new feature has to be used daily and add no setup, or it goes on the cut list",
+          ],
+        },
+      ],
+    },
+    {
       id: "locus",
+      tier: "more", // listed under "More I've built" with its own case study
       name: "Locus",
       tagline: "A journal for emotional fitness. Write down what happened, then work through it with real CBT, DBT and ACT skills.",
       platform: ["iOS"],
@@ -425,6 +550,7 @@ window.SITE = {
     },
     {
       id: "dailyrunner",
+      tier: "more", // listed under "More I've built" with its own case study
       name: "DailyRunner",
       tagline: "A daily running habit that reads your recovery each morning. It can make today's run easier, never harder.",
       platform: ["iOS", "watchOS"],
@@ -538,6 +664,7 @@ window.SITE = {
     },
     {
       id: "circadia",
+      tier: "more", // listed under "More I've built" with its own case study
       name: "Circadia",
       tagline: "A coach for your body clock. It reads your sleep and daylight, then tells you what to do, when, and why it works.",
       platform: ["iOS"],

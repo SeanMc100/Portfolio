@@ -98,20 +98,6 @@
 .hero .role-list li:nth-child(3) { animation-delay: 480ms; }
 
 .showcase { animation: stage-in 1400ms var(--ease-expo) 80ms backwards; }
-.showcase::before {
-  content: "";
-  position: absolute;
-  inset: -25%;
-  z-index: -1;
-  background:
-    radial-gradient(28% 26% at 32% 38%, color-mix(in oklab, var(--c2) 34%, transparent), transparent 70%),
-    radial-gradient(24% 24% at 70% 64%, color-mix(in oklab, var(--c3) 30%, transparent), transparent 70%),
-    radial-gradient(22% 22% at 40% 76%, color-mix(in oklab, var(--c1) 26%, transparent), transparent 70%);
-  filter: blur(24px);
-  translate: calc(var(--gx, 0) * -22px) calc(var(--gy, 0) * -22px);
-  animation: aurora 16s var(--ease-in-out) infinite alternate;
-  pointer-events: none;
-}
 .hero-caption { animation: fade-up 900ms var(--ease-expo) 1000ms both; }
 
 /* Fanned phones (hero showcase + case-study hero) fly in, then idle.
@@ -133,26 +119,6 @@
 .showcase .is-left,  .fan .is-left  { animation-duration: 1300ms, 7s; }
 .showcase .is-right, .fan .is-right { animation-duration: 1300ms, 6.5s; }
 
-/* -------------------------------------------------------- Spotlight hover
-   A soft light follows the cursor across cards (--mx/--my from motion.js). */
-.card__stage::before,
-.discipline::before,
-.p-next::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--tint, var(--accent)) 18%, transparent), transparent 65%);
-  opacity: 0;
-  transition: opacity 500ms var(--ease);
-  pointer-events: none;
-}
-.card:hover .card__stage::before,
-.discipline:hover::before,
-.p-next:hover::before { opacity: 1; }
-.discipline, .p-next { position: relative; isolation: isolate; }
-.discipline::before, .p-next::before { z-index: -1; }
-
 /* -------------------------------------------------------------- Work cards */
 /* Cards open from a smaller window as they arrive */
 .card.reveal {
@@ -166,7 +132,6 @@
   transition-delay: var(--delay, 0ms);
 }
 .card.reveal.is-in { clip-path: inset(-60px round var(--r-xl)); }
-.card.reveal.is-in:hover { transform: translateY(-6px); transition-delay: 0ms; }
 
 /* Devices drift through the stage as the card scrolls (--cp: -1 → 1) */
 .card__stage .device { translate: 0 calc(var(--cp, 0) * 26px); transition: transform 700ms var(--ease), scale 700ms var(--ease-expo); }
@@ -189,7 +154,7 @@
   background: var(--line);
 }
 .timeline::after {
-  background: linear-gradient(180deg, var(--accent), color-mix(in oklab, var(--accent) 60%, var(--beta)));
+  background: var(--accent);
   transform: scaleY(var(--tp, 1));
   transform-origin: top;
 }

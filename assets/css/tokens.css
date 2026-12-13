@@ -5,29 +5,30 @@
 
 :root {
   /* Color — surfaces */
-  --bg: #fbfbfd;
+  --bg: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-sunken: #f2f2f5;
-  --stage: #f0f0f3; /* backdrop behind device frames */
+  --bg-sunken: #f4f4f5;
+  --stage: #f4f4f5; /* backdrop behind device frames */
 
   /* Color — text */
-  --text: #1d1d1f;
-  --text-2: #6e6e73;
-  --text-3: #a1a1a6;
+  --text: #121214;
+  --text-2: #5c5c62;
+  --text-3: #8e8e93;
 
   /* Color — lines */
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.14);
 
-  /* Color — brand */
-  --accent: #0071e3;
+  /* Color — brand: black, white and ruby (from the Feed app) */
+  --accent: #9b1b30;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(0, 113, 227, 0.1);
+  --accent-soft: rgba(155, 27, 48, 0.08);
 
   /* Color — status */
   --live: #1f9d55;
-  --beta: #7a5cff;
-  --dev: #c77700;
+  --beta: #1f6f8b;
+  --dev: #b26a00;
+  --prototype: #5c5c62;
   --concept: #8e8e93;
 
   /* Device frames */
@@ -91,7 +92,7 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0a0b;
+  --bg: #0b0b0c;
   --bg-elevated: #141416;
   --bg-sunken: #0f0f11;
   --stage: #121214;
@@ -103,13 +104,14 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.14);
 
-  --accent: #2997ff;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(41, 151, 255, 0.14);
+  --accent: #f27a8b;
+  --accent-ink: #121214;
+  --accent-soft: rgba(242, 122, 139, 0.12);
 
   --live: #34c759;
-  --beta: #9d87ff;
+  --beta: #5fb4d1;
   --dev: #ffb340;
+  --prototype: #a1a1a6;
   --concept: #8e8e93;
 
   --bezel: #000000;
