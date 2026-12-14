@@ -44,6 +44,7 @@ Clean and intentional, in the spirit of Apple, Bevel and Linear. The default the
   - Home order: hero (positioning line in `person.headline`), stats, Selected work (If/Then, Aristo, Pause, Planner), More I've built (`tier: "more"` projects plus `SITE.more`), How I work (`SITE.principles` + disciplines), experience, contact.
   - Pause (status `prototype`, not on TestFlight) and Planner (`dev`) use generic placeholder screens. Next: real screenshots, or a 30-second screen recording for Pause.
   - Don't show download counts (both live apps are under 50). Live on GitHub Pages at https://seanmc100.github.io/Portfolio/ (served from `main`, `.nojekyll`), no domain yet. Link-preview image: `assets/og/cover.png`, rendered from `assets/og/card.html` with headless Chrome at 1200x630. All repos may go public after a secrets check; `links.github` still null everywhere.
+  - If the live site goes blank, check that the live JS/CSS files aren't empty (fetch them with a cache-busting query). On Dec 14, 2026 Pages served `app.js` and `tokens.css` as 0 bytes even though the repo was fine; a fresh deploy (a new push to `main`) fixed it.
 - Still placeholders: the GitHub and App Store developer links in `person.socials`, and the Academy entry's dates and location.
 - **Preview:** sandboxed Python can't read `~/Downloads`. Rsync the site to a scratchpad mirror and serve it there (`python3 -m http.server 4350`), or open `index.html` directly.
 
